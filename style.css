@@ -43,25 +43,204 @@
   .top-strip a { color: #aac4ff; margin: 0 8px; }
 
   /* HEADER */
+/* ==============================
+   HEADER
+================================ */
+
 header {
     background: var(--white);
     border-bottom: 3px solid var(--saffron);
     padding: 12px 20px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 20px;
     position: sticky;
     top: 0;
     z-index: 100;
+
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
-/* Logo Section */
+/* ==============================
+   LOGO SECTION
+================================ */
+
 .header-logo {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.logo-circle {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.header-title {
+    min-width: 0;
+}
+
+.header-title h1 {
+    font-size: clamp(16px, 2.5vw, 28px);
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* ==============================
+   HEADER PHOTO
+================================ */
+
+.header-photo {
+    flex: 1;
+    min-width: 0;
+    max-width: 450px;
+    overflow: hidden;
+}
+
+.header-photo img {
+    display: block;
+    width: 100%;
+    height: 65px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media screen and (max-width: 1024px) {
+
+    header {
+        padding: 10px 15px;
+        gap: 12px;
+    }
+
+    .logo-circle {
+        width: 50px;
+        height: 50px;
+    }
+
+    .header-title h1 {
+        font-size: 21px;
+    }
+
+    .header-photo {
+        max-width: 350px;
+    }
+
+    .header-photo img {
+        height: 55px;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media screen and (max-width: 768px) {
+
+    header {
+        padding: 8px 12px;
+        gap: 10px;
+    }
+
+    .header-logo {
+        gap: 8px;
+    }
+
+    .logo-circle {
+        width: 42px;
+        height: 42px;
+    }
+
+    .header-title h1 {
+        font-size: clamp(13px, 3vw, 17px);
+    }
+
+    .header-photo {
+        max-width: 220px;
+    }
+
+    .header-photo img {
+        height: 42px;
+    }
+}
+
+/* ==============================
+   SMALL MOBILE
+================================ */
+
+@media screen and (max-width: 480px) {
+
+    header {
+        padding: 7px 9px;
+        gap: 7px;
+    }
+
+    .header-logo {
+        gap: 6px;
+    }
+
+    .logo-circle {
+        width: 35px;
+        height: 35px;
+    }
+
+    .header-title h1 {
+        font-size: clamp(11px, 3.2vw, 14px);
+        line-height: 1.2;
+    }
+
+    .header-photo {
+        max-width: 130px;
+    }
+
+    .header-photo img {
+        height: 35px;
+    }
+}
+
+/* ==============================
+   EXTRA SMALL MOBILE
+================================ */
+
+@media screen and (max-width: 360px) {
+
+    header {
+        padding: 6px 7px;
+        gap: 5px;
+    }
+
+    .logo-circle {
+        width: 30px;
+        height: 30px;
+    }
+
+    .header-title h1 {
+        font-size: 11px;
+    }
+
+    .header-photo {
+        max-width: 105px;
+    }
+
+    .header-photo img {
+        height: 30px;
+    }
+}
 }
 
 .logo-circle {
