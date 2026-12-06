@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b55">
+  <meta name="description" content="CEC-MVS educational grievance support. Raise concerns about education, discrimination, harassment, scholarships, admissions, and institutional issues.">
+  <title>CEC-MVS | Educational Grievance Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* CEC-MVS Educational Grievance Support
+   Theme: navy blue, white, soft blue glassmorphism
+*/
+:root {
+  --navy: #102b55;
+  --navy-deep: #0b1f40;
+  --blue: #2c5c9c;
+  --blue-bright: #4278bd;
+  --ink: #152b49;
+  --muted: #66758a;
+  --line: #dce5f0;
+  --paper: #ffffff;
+  --wash: #f4f7fc;
+  --pale-blue: #eaf1fb;
+  --radius: 22px;
+  --shadow: 0 24px 70px rgba(17, 43, 82, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 95px; }
+body {
+  margin: 0; color: var(--ink); background: var(--wash);
+  font-family: "DM Sans", sans-serif; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 3px solid #75a7ec; outline-offset: 4px; }
+svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.page-shell { overflow: hidden; }
+.section-wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.skip-link { position: absolute; left: 16px; top: -70px; z-index: 1000; padding: 12px 16px; background: white; color: var(--navy); border-radius: 8px; }
+.skip-link:focus { top: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+.site-header {
+  width: min(1280px, calc(100% - 48px)); margin: 0 auto; min-height: 94px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  position: relative; z-index: 20;
+}
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand-mark { width: 46px; height: 46px; display: grid; place-items: center; padding: 7px; border-radius: 15px; background: var(--navy); color: white; flex: 0 0 auto; }
+.brand-copy { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-copy strong { font-family: Manrope, sans-serif; font-size: 18px; letter-spacing: -.04em; color: var(--navy); }
+.brand-copy small { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: .015em; }
+.primary-nav { display: flex; align-items: center; gap: 32px; }
+.primary-nav > a { font-size: 13px; text-decoration: none; font-weight: 600; color: #52647b; transition: color .2s ease; }
+.primary-nav > a:hover { color: var(--navy); }
+.primary-nav .nav-cta { display: inline-flex; align-items: center; gap: 12px; background: var(--navy); color: white; border-radius: 12px; padding: 13px 17px; box-shadow: 0 8px 18px rgba(16,43,85,.14); }
+.primary-nav .nav-cta:hover { background: #1b4175; color: white; }
+.menu-toggle { display: none; }
+
+.hero { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 36px; padding-top: 54px; padding-bottom: 80px; }
+.hero-copy { padding: 12px 0 18px; position: relative; z-index: 2; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: #4d6e9b; font-size: 10px; letter-spacing: .15em; font-weight: 700; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4c8dce; box-shadow: 0 0 0 4px rgba(76,141,206,.12); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: Manrope, sans-serif; letter-spacing: -.045em; }
+h1 { color: var(--navy); font-size: clamp(43px, 5.2vw, 67px); line-height: 1.08; font-weight: 800; margin: 23px 0 22px; }
+h1 span, h2 span { color: #4778b7; }
+.hero-intro { color: #617189; font-size: 16px; line-height: 1.85; max-width: 500px; margin-bottom: 30px; }
+.hero-actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
+.button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; border-radius: 13px; padding: 0 20px; font-size: 13px; font-weight: 700; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--navy); color: white; box-shadow: 0 12px 25px rgba(16,43,85,.19); }
+.button-primary:hover { background: #1d4479; box-shadow: 0 15px 30px rgba(16,43,85,.24); }
+.text-link { text-decoration: none; color: #36577f; font-size: 13px; font-weight: 700; }
+.text-link span { margin-left: 6px; }
+.trust-note { display: flex; align-items: center; gap: 12px; margin-top: 43px; padding-top: 24px; border-top: 1px solid #dfe7f1; max-width: 440px; }
+.trust-icon { width: 38px; height: 38px; padding: 9px; color: #376da9; background: #e6effb; border-radius: 12px; flex: 0 0 auto; }
+.trust-note strong, .trust-note small { display: block; }
+.trust-note strong { font-size: 12px; color: #294667; }
+.trust-note small { font-size: 11px; color: #7b8899; margin-top: 2px; }
+
+.hero-visual { position: relative; min-height: 490px; display: grid; place-items: center; isolation: isolate; }
+.visual-grid { position: absolute; inset: 25px 0; z-index: -1; opacity: .45; background-image: radial-gradient(#a8bdd8 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(transparent, black 12%, black 80%, transparent); }
+.visual-orb { position: absolute; z-index: -2; border-radius: 50%; filter: blur(1px); }
+.orb-one { width: 360px; height: 360px; background: linear-gradient(140deg, rgba(209,226,250,.8), rgba(234,241,251,.3)); top: 50px; left: 8%; }
+.orb-two { width: 190px; height: 190px; background: rgba(205,221,244,.55); right: 2%; bottom: 10px; }
+.card-main { width: min(365px, 76%); border: 1px solid rgba(255,255,255,.9); border-radius: 25px; background: rgba(255,255,255,.75); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 28px 75px rgba(31,63,108,.15); padding: 19px; transform: rotate(-2deg); }
+.card-topline { display: flex; align-items: center; gap: 9px; color: #6680a0; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.mini-symbol { display: grid; place-items: center; width: 24px; height: 24px; color: white; background: var(--navy); border-radius: 8px; font-size: 13px; }
+.card-menu { margin-left: auto; letter-spacing: 2px; color: #8ea2bd; }
+.illustration { position: relative; height: 235px; margin: 8px 0 4px; border-radius: 17px; overflow: hidden; background: linear-gradient(145deg, #edf3fc, #dfeafa); }
+.sun { position: absolute; width: 100px; height: 100px; border-radius: 50%; background: #c9dcf7; right: 27px; top: 24px; }
+.book { position: absolute; bottom: 29px; width: 143px; height: 18px; border-radius: 5px; transform: skewY(-7deg); }
+.book-back { background: #7fa4d5; left: 60px; bottom: 25px; }
+.book-front { background: #fff; border: 1px solid #c9d8ec; left: 50px; bottom: 43px; height: 17px; }
+.person-head { position: absolute; z-index: 2; width: 55px; height: 60px; border-radius: 45% 45% 48% 48%; background: #b97955; left: 147px; top: 66px; transform: rotate(-5deg); }
+.person-head::before { content: ""; position: absolute; top: -8px; left: -4px; width: 62px; height: 31px; border-radius: 50% 50% 25% 30%; background: #173457; transform: rotate(-8deg); }
+.person-body { position: absolute; z-index: 1; left: 123px; top: 121px; width: 99px; height: 99px; background: #4779b8; border-radius: 38px 38px 0 0; transform: rotate(-3deg); }
+.person-arm { position: absolute; z-index: 3; left: 100px; top: 135px; width: 70px; height: 19px; border-radius: 15px; background: #b97955; transform: rotate(-28deg); }
+.speech-bubble { position: absolute; z-index: 4; top: 45px; right: 28px; display: flex; gap: 4px; align-items: center; justify-content: center; width: 67px; height: 39px; background: white; border-radius: 12px; box-shadow: 0 6px 15px rgba(33,66,108,.08); }
+.speech-bubble::after { content: ""; position: absolute; left: 15px; bottom: -6px; border-top: 8px solid white; border-right: 8px solid transparent; }
+.speech-bubble span { width: 5px; height: 5px; border-radius: 50%; background: #7e9dc7; }
+.plant { position: absolute; left: 27px; bottom: 40px; width: 34px; height: 58px; }
+.plant b { position: absolute; bottom: 0; left: 6px; width: 23px; height: 22px; border-radius: 4px 4px 10px 10px; background: #c2d3e9; }
+.plant i { position: absolute; bottom: 20px; left: 13px; width: 12px; height: 25px; background: #6c9c90; border-radius: 100% 0 100% 0; transform: rotate(-30deg); }
+.plant i:nth-child(2) { left: 2px; bottom: 25px; transform: rotate(-55deg) scale(.8); }
+.plant i:nth-child(3) { left: 20px; bottom: 32px; transform: rotate(20deg) scale(.8); }
+.visual-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 4px 1px; }
+.visual-caption strong, .visual-caption small { display: block; }
+.visual-caption strong { color: var(--navy); font: 700 14px Manrope, sans-serif; }
+.visual-caption small { color: #74849a; font-size: 10px; margin-top: 3px; }
+.round-arrow { display: grid; place-items: center; width: 35px; height: 35px; flex: 0 0 auto; border-radius: 50%; background: #e7effa; color: #244d7d; }
+.floating-chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px 12px 12px; border: 1px solid rgba(255,255,255,.95); border-radius: 15px; background: rgba(255,255,255,.78); backdrop-filter: blur(14px); box-shadow: 0 14px 36px rgba(28,60,103,.12); }
+.chip-top { top: 61px; right: 0; }
+.chip-bottom { bottom: 53px; left: 0; }
+.chip-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; background: #e4f3ec; color: #36886c; font-weight: 800; }
+.chip-icon-blue { background: #e6effc; color: #3d70af; font-size: 20px; }
+.floating-chip strong, .floating-chip small { display: block; }
+.floating-chip strong { font-size: 11px; color: #213c5f; }
+.floating-chip small { color: #7b8ca1; font-size: 9px; margin-top: 2px; }
+.hero-number { position: absolute; bottom: 2px; right: 5px; color: #9aaec8; font: 800 13px Manrope, sans-serif; letter-spacing: .1em; }
+.hero-number span { font: 700 8px "DM Sans", sans-serif; letter-spacing: .12em; }
+
+.audience-strip { background: white; border-top: 1px solid #e9eef6; border-bottom: 1px solid #e9eef6; }
+.strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-block: 24px; }
+.strip-label { color: #7e8da1; font-size: 9px; font-weight: 800; letter-spacing: .16em; white-space: nowrap; }
+.strip-inner p { margin: 0; color: #345274; font-family: Manrope, sans-serif; font-size: clamp(12px, 1.5vw, 16px); font-weight: 700; letter-spacing: -.02em; text-align: right; }
+
+.support-section { padding-top: 104px; padding-bottom: 108px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 45px; margin-bottom: 42px; }
+.section-heading h2, .process-intro h2, .complaint-content h2 { color: var(--navy); font-size: clamp(34px, 4vw, 48px); line-height: 1.15; margin: 15px 0 0; font-weight: 800; }
+.section-heading > p { max-width: 355px; margin-bottom: 5px; color: #6d7c90; font-size: 13px; line-height: 1.85; }
+.support-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.support-card { min-height: 300px; padding: 24px 21px 21px; border: 1px solid #e2e9f3; border-radius: 19px; background: rgba(255,255,255,.75); box-shadow: 0 10px 30px rgba(22,50,88,.035); display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.support-card:hover { transform: translateY(-5px); border-color: #c5d6eb; box-shadow: 0 18px 40px rgba(22,50,88,.08); }
+.support-card-featured { background: linear-gradient(150deg, #fff, #f0f5fc); }
+.support-icon { display: grid; place-items: center; width: 48px; height: 48px; padding: 12px; border-radius: 15px; margin-bottom: 24px; }
+.icon-lavender { background: #eeebff; color: #7568b4; }
+.icon-peach { background: #fff0e7; color: #b56e48; }
+.icon-mint { background: #e4f4ed; color: #4d9077; }
+.icon-blue { background: #e6effc; color: #426eaa; }
+.card-index { font-size: 9px; letter-spacing: .11em; color: #8492a5; font-weight: 800; }
+.support-card h3 { font-size: 17px; line-height: 1.35; color: #1b365a; margin: 11px 0 10px; letter-spacing: -.03em; }
+.support-card p { color: #728095; font-size: 11px; line-height: 1.8; margin-bottom: 22px; }
+.card-link { margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 13px; border-top: 1px solid #e7edf5; color: #345f96; text-decoration: none; font-size: 11px; font-weight: 800; }
+.card-link:hover { color: #102b55; }
+
+.process-section { background: var(--navy); color: white; position: relative; overflow: hidden; }
+.process-section::before { content: ""; position: absolute; width: 600px; height: 600px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; right: -120px; top: -330px; box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.02); }
+.process-layout { position: relative; display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; padding-top: 88px; padding-bottom: 91px; }
+.eyebrow-light { color: #a9c6eb; }
+.process-intro h2 { color: white; margin-top: 18px; }
+.process-intro p { color: #c1d0e5; max-width: 340px; font-size: 13px; line-height: 1.9; margin: 20px 0 27px; }
+.button-light { background: white; color: var(--navy); }
+.button-light:hover { background: #e9f1fc; }
+.steps { border-top: 1px solid rgba(255,255,255,.18); }
+.step { display: grid; grid-template-columns: 47px 1fr 28px; align-items: start; gap: 20px; padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+.step-number { font: 800 12px Manrope, sans-serif; color: #8eb5e8; padding-top: 4px; }
+.step h3 { font-size: 17px; color: white; margin: 0 0 7px; letter-spacing: -.025em; }
+.step p { font-size: 11px; line-height: 1.8; color: #c1d0e5; margin: 0; max-width: 430px; }
+.step-check { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; color: #d6e6fb; border: 1px solid rgba(255,255,255,.28); }
+
+.complaint-section { padding-top: 100px; padding-bottom: 85px; }
+.complaint-panel { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; min-height: 390px; padding: 55px 65px; border-radius: 27px; border: 1px solid rgba(255,255,255,.9); background: linear-gradient(115deg, rgba(255,255,255,.92), rgba(235,243,253,.88)); box-shadow: var(--shadow); overflow: hidden; isolation: isolate; }
+.complaint-decoration { position: absolute; z-index: -1; border-radius: 50%; border: 1px solid rgba(92,133,187,.16); }
+.decoration-one { width: 430px; height: 430px; right: -110px; top: -170px; box-shadow: 0 0 0 45px rgba(255,255,255,.2), 0 0 0 90px rgba(255,255,255,.17); }
+.decoration-two { width: 210px; height: 210px; right: 150px; bottom: -140px; background: rgba(206,224,248,.25); }
+.complaint-content { position: relative; z-index: 2; }
+.complaint-content h2 { font-size: clamp(36px, 4vw, 49px); margin-top: 16px; }
+.complaint-content > p { color: #66778d; max-width: 510px; font-size: 13px; line-height: 1.85; margin: 17px 0 24px; }
+.complaint-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.button-large { min-height: 55px; padding-inline: 22px; }
+.external-note { color: #77879b; font-size: 10px; }
+.external-note span { margin-right: 5px; }
+.form-status { font-size: 10px !important; color: #8a6a31 !important; margin-top: 13px !important; margin-bottom: 0 !important; }
+.form-status.is-ready { color: #3c755e !important; }
+.complaint-side { min-height: 280px; display: grid; place-items: center; position: relative; }
+.paper-stack { width: 235px; height: 275px; position: relative; transform: rotate(5deg); }
+.paper { position: absolute; width: 190px; height: 235px; border-radius: 13px; box-shadow: 0 17px 40px rgba(33,67,112,.12); }
+.paper-back { top: 12px; left: 25px; background: #cbdcf1; transform: rotate(11deg); }
+.paper-front { top: 10px; left: 8px; background: rgba(255,255,255,.94); border: 1px solid white; padding: 22px 19px; }
+.paper-heading { display: flex; gap: 6px; align-items: center; margin-bottom: 25px; }
+.paper-heading span:first-child { width: 22px; height: 22px; border-radius: 7px; background: #dfeafa; }
+.paper-heading span:last-child { width: 82px; height: 6px; border-radius: 5px; background: #6e8db7; }
+.paper-line { width: 78%; height: 5px; border-radius: 4px; background: #e2eaf4; margin-bottom: 9px; }
+.paper-line.long { width: 100%; }
+.paper-line.medium { width: 58%; }
+.paper-check { display: flex; gap: 8px; align-items: center; margin: 18px 0; }
+.paper-check > span { display: grid; place-items: center; width: 20px; height: 20px; background: #e1f3eb; color: #43896d; border-radius: 6px; font-size: 12px; }
+.paper-check b, .paper-check i { display: block; height: 5px; width: 90px; border-radius: 4px; background: #d3e0ef; }
+.paper-check i { width: 58px; margin-top: 5px; }
+.paper-signature { width: 68px; height: 17px; border-bottom: 2px solid #86a5cc; border-radius: 50%; transform: rotate(-9deg); margin-top: 21px; }
+.paper-badge { position: absolute; bottom: 4px; right: -13px; display: flex; gap: 10px; align-items: center; padding: 12px 14px; background: rgba(255,255,255,.88); border: 1px solid white; border-radius: 14px; box-shadow: 0 12px 30px rgba(28,60,103,.12); backdrop-filter: blur(10px); transform: rotate(-5deg); }
+.paper-badge > span { display: grid; place-items: center; width: 31px; height: 31px; background: #e1f3eb; color: #43896d; border-radius: 10px; font-weight: 800; }
+.paper-badge strong, .paper-badge small { display: block; white-space: nowrap; }
+.paper-badge strong { font-size: 10px; color: #2b496d; }
+.paper-badge small { color: #8190a3; font-size: 9px; margin-top: 2px; }
+
+.privacy-section { display: grid; grid-template-columns: 54px 1fr auto; gap: 22px; align-items: start; padding: 25px 0 70px; border-top: 1px solid #dfe7f1; }
+.privacy-icon { display: grid; place-items: center; width: 48px; height: 48px; padding: 13px; background: white; border: 1px solid #e2eaf4; border-radius: 15px; color: #456d9f; }
+.privacy-copy .eyebrow { margin: 2px 0 8px; }
+.privacy-copy h2 { color: #1a385e; font-size: 20px; margin: 0 0 8px; letter-spacing: -.03em; }
+.privacy-copy p { color: #77869a; font-size: 11px; line-height: 1.8; margin: 0; max-width: 700px; }
+.privacy-link { white-space: nowrap; color: #315d93; font-size: 11px; font-weight: 800; text-decoration: none; padding-top: 5px; }
+.privacy-link span { font-size: 16px; margin-left: 4px; }
+.privacy-details { grid-column: 2 / 4; color: #65768c; font-size: 12px; background: rgba(255,255,255,.65); border: 1px solid #e1e9f3; border-radius: 14px; padding: 12px 20px; }
+.privacy-details ul { margin: 0; padding-left: 18px; }
+.privacy-details li { margin: 5px 0; }
+
+.site-footer { background: white; border-top: 1px solid #e6edf5; }
+.footer-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 30px; padding-bottom: 30px; }
+.footer-brand .brand-mark { width: 40px; height: 40px; border-radius: 12px; }
+.footer-brand .brand-copy strong { font-size: 16px; }
+.footer-brand .brand-copy small { font-size: 9px; }
+.footer-main > p { color: #7c8a9d; font-size: 11px; margin: 0; max-width: 350px; }
+.back-top { color: #355f93; text-decoration: none; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.footer-bottom { border-top: 1px solid #edf1f7; padding-top: 17px; padding-bottom: 18px; display: flex; justify-content: space-between; gap: 20px; color: #94a0b0; font-size: 9px; }
+.footer-bottom i { color: #6c8bb5; font-style: normal; padding-inline: 4px; }
+
+@media (max-width: 1000px) {
+  .primary-nav { gap: 20px; }
+  .hero { gap: 15px; }
+  .hero-visual { min-height: 430px; }
+  .card-main { width: 78%; }
+  .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .support-card { min-height: 265px; }
+  .process-layout { gap: 50px; }
+  .complaint-panel { padding: 45px; }
+  .complaint-side { transform: scale(.9); }
+}
+@media (max-width: 760px) {
+  .section-wrap { width: min(100% - 36px, 560px); }
+  .site-header { width: calc(100% - 36px); min-height: 78px; }
+  .brand-mark { width: 41px; height: 41px; border-radius: 13px; }
+  .brand-copy strong { font-size: 16px; }
+  .brand-copy small { font-size: 9px; }
+  .menu-toggle { display: flex; flex-direction: column; gap: 5px; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid #dce6f2; border-radius: 12px; background: rgba(255,255,255,.8); cursor: pointer; }
+  .menu-toggle span:not(.sr-only) { width: 17px; height: 2px; border-radius: 3px; background: var(--navy); transition: transform .2s ease; }
+  .menu-toggle[aria-expanded="true"] span:nth-last-child(3) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-last-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-last-child(1) { transform: translateY(-7px) rotate(-45deg); }
+  .primary-nav { display: none; position: absolute; top: 69px; left: 0; right: 0; padding: 14px; flex-direction: column; align-items: stretch; gap: 4px; border: 1px solid #e1e9f3; border-radius: 17px; background: rgba(255,255,255,.97); box-shadow: 0 18px 40px rgba(17,43,82,.12); backdrop-filter: blur(14px); }
+  .primary-nav.is-open { display: flex; }
+  .primary-nav > a { padding: 12px 13px; border-radius: 9px; }
+  .primary-nav > a:hover { background: #f0f5fc; }
+  .primary-nav .nav-cta { justify-content: space-between; margin-top: 5px; }
+  .hero { grid-template-columns: 1fr; padding-top: 43px; padding-bottom: 55px; gap: 12px; }
+  .hero-copy { padding: 0; }
+  h1 { font-size: clamp(42px, 10vw, 60px); margin-top: 19px; }
+  .hero-intro { font-size: 14px; max-width: 530px; }
+  .hero-actions { gap: 17px; }
+  .trust-note { margin-top: 29px; padding-top: 18px; }
+  .hero-visual { min-height: 400px; margin-top: 6px; }
+  .orb-one { width: 310px; height: 310px; left: 50%; transform: translateX(-50%); top: 35px; }
+  .orb-two { width: 140px; height: 140px; right: 0; bottom: 20px; }
+  .card-main { width: min(330px, 78%); }
+  .chip-top { right: 0; top: 32px; }
+  .chip-bottom { left: 0; bottom: 39px; }
+  .floating-chip { padding: 9px 11px 9px 9px; gap: 8px; }
+  .chip-icon { width: 29px; height: 29px; }
+  .hero-number { bottom: 0; right: 2px; }
+  .strip-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 20px; }
+  .strip-inner p { text-align: left; line-height: 1.5; }
+  .support-section { padding-top: 72px; padding-bottom: 75px; }
+  .section-heading { display: block; margin-bottom: 28px; }
+  .section-heading h2, .process-intro h2 { font-size: 36px; }
+  .section-heading > p { margin-top: 17px; max-width: 500px; }
+  .support-grid { gap: 12px; }
+  .support-card { padding: 18px 16px; min-height: 290px; border-radius: 16px; }
+  .support-icon { width: 42px; height: 42px; padding: 10px; margin-bottom: 18px; }
+  .support-card h3 { font-size: 15px; }
+  .support-card p { font-size: 11px; }
+  .process-layout { grid-template-columns: 1fr; gap: 35px; padding-top: 65px; padding-bottom: 65px; }
+  .process-intro p { max-width: 480px; }
+  .step { grid-template-columns: 34px 1fr 25px; gap: 12px; padding: 21px 0; }
+  .step h3 { font-size: 15px; }
+  .complaint-section { padding-top: 65px; padding-bottom: 60px; }
+  .complaint-panel { grid-template-columns: 1fr; padding: 34px 26px 12px; border-radius: 22px; }
+  .complaint-content h2 { font-size: 39px; }
+  .complaint-content > p { font-size: 12px; }
+  .complaint-side { min-height: 260px; margin-top: 12px; transform: scale(.88); transform-origin: top center; }
+  .privacy-section { grid-template-columns: 44px 1fr; gap: 14px; padding-bottom: 48px; }
+  .privacy-icon { width: 42px; height: 42px; padding: 11px; }
+  .privacy-copy h2 { font-size: 18px; }
+  .privacy-link { grid-column: 2; justify-self: start; }
+  .privacy-details { grid-column: 1 / -1; }
+  .footer-main { align-items: flex-start; flex-wrap: wrap; }
+  .footer-main > p { order: 3; width: 100%; max-width: none; }
+  .back-top { margin-left: auto; padding-top: 8px; }
+  .footer-bottom { flex-direction: column; gap: 7px; }
+}
+@media (max-width: 420px) {
+  .section-wrap { width: calc(100% - 28px); }
+  .site-header { width: calc(100% - 28px); }
+  .brand { gap: 8px; }
+  .brand-copy small { max-width: 170px; font-size: 8px; }
+  .hero { padding-top: 34px; }
+  h1 { font-size: 41px; }
+  .hero-actions { align-items: flex-start; flex-direction: column; }
+  .hero-actions .button { width: 100%; }
+  .hero-visual { min-height: 350px; }
+  .card-main { width: 78%; padding: 14px; }
+  .illustration { height: 205px; }
+  .person-head { left: 43%; top: 55px; }
+  .person-body { left: 36%; top: 110px; }
+  .person-arm { left: 29%; top: 124px; }
+  .book-back { left: 20%; }
+  .book-front { left: 17%; }
+  .chip-top { top: 20px; }
+  .chip-bottom { bottom: 28px; }
+  .floating-chip strong { font-size: 10px; }
+  .floating-chip small { font-size: 8px; }
+  .support-grid { grid-template-columns: 1fr; }
+  .support-card { min-height: 0; }
+  .support-card p { margin-bottom: 18px; }
+  .complaint-panel { padding-inline: 20px; }
+  .complaint-content h2 { font-size: 35px; }
+  .complaint-actions { align-items: flex-start; flex-direction: column; }
+  .complaint-actions .button { width: 100%; }
+  .complaint-side { transform: scale(.8); margin-bottom: -15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="CEC-MVS home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M8 18.5 24 10l16 8.5-16 8.5L8 18.5Z"></path>
+            <path d="M14 23v8.2c5.7 4.8 14.3 4.8 20 0V23"></path>
+            <path d="M40 19v11"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>CEC-MVS</strong>
+          <small>Educational Support &amp; Grievance Cell</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#support">How we support</a>
+        <a href="#process">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a class="nav-cta" href="#raise-concern">Raise a concern <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero section-wrap" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span> STUDENT SUPPORT INITIATIVE</div>
+          <h1>Your education.<br><span>Your rights. Your voice.</span></h1>
+          <p class="hero-intro">Facing an educational problem, unfair treatment, or a barrier to learning? Share your concern with CEC-MVS so it can be reviewed by the team.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#raise-concern">Raise a complaint <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#process">Understand the process <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="trust-note">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-3 7.7-7 10-4-2.3-7-5.5-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </span>
+            <span><strong>A dedicated channel for student concerns</strong><small>Submit details for review and follow-up by the CEC-MVS team.</small></span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Student support illustration">
+          <div class="visual-orb orb-one"></div>
+          <div class="visual-orb orb-two"></div>
+          <div class="visual-grid"></div>
+          <div class="visual-card card-main">
+            <div class="card-topline"><span class="mini-symbol">✦</span><span>STUDENT SUPPORT</span><span class="card-menu">•••</span></div>
+            <div class="illustration">
+              <div class="sun"></div>
+              <div class="book book-back"></div>
+              <div class="book book-front"></div>
+              <div class="person-head"></div>
+              <div class="person-body"></div>
+              <div class="person-arm"></div>
+              <div class="speech-bubble"><span></span><span></span><span></span></div>
+              <div class="plant"><i></i><i></i><i></i><b></b></div>
+            </div>
+            <div class="visual-caption">
+              <div><strong>Your concern matters.</strong><small>Every student deserves to be heard.</small></div>
+              <span class="round-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
+          <div class="floating-chip chip-top"><span class="chip-icon">✓</span><span><strong>Speak up</strong><small>Share your concern</small></span></div>
+          <div class="floating-chip chip-bottom"><span class="chip-icon chip-icon-blue">◎</span><span><strong>Follow-up</strong><small>Team review process</small></span></div>
+          <div class="hero-number">01 <span>/ STUDENT VOICE</span></div>
+        </div>
+      </section>
+
+      <section class="audience-strip" aria-label="Who this service supports">
+        <div class="section-wrap strip-inner">
+          <div class="strip-label">SUPPORTING STUDENTS FROM</div>
+          <p>Students from S.C., S.T., O.B.C., and Minority Communities — and all students who need educational grievance support</p>
+        </div>
+      </section>
+
+      <section class="support-section section-wrap" id="support">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">WHAT CAN YOU REPORT?</div>
+            <h2>One place to report<br><span>any education-related concern.</span></h2>
+          </div>
+          <p>For students from all communities: report an issue, explain what happened, and—where the Google Form allows it—upload relevant photos, screenshots, documents, or other supporting evidence.</p>
+        </div>
+
+        <div class="support-grid">
+          <article class="support-card">
+            <div class="support-icon icon-lavender" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"></path><path d="M4 6v14.5M8 7h8M8 11h7"></path></svg>
+            </div>
+            <span class="card-index">01 / ACADEMICS</span>
+            <h3>Educational problems</h3>
+            <p>Admission, scholarship, examination, fees, certificates, access to learning, or other academic difficulties.</p>
+            <a href="#raise-concern" class="card-link" data-category="Educational problems">Report this issue <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="support-card">
+            <div class="support-icon icon-peach" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 4.8-3.2 8-8 10-4.8-2-8-5.2-8-10V6l8-3Z"></path><path d="M12 8v5M12 16.5h.01"></path></svg>
+            </div>
+            <span class="card-index">02 / SAFETY &amp; DIGNITY</span>
+            <h3>Discrimination or harassment</h3>
+            <p>Report alleged discrimination, harassment, intimidation, or unfair treatment affecting a student’s education.</p>
+            <a href="#raise-concern" class="card-link" data-category="Discrimination or harassment">Report this issue <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="support-card">
+            <div class="support-icon icon-mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"></path></svg>
+            </div>
+            <span class="card-index">03 / INSTITUTIONS</span>
+            <h3>Institutional issues</h3>
+            <p>Concerns involving schools, colleges, universities, staff conduct, facilities, or educational authorities.</p>
+            <a href="#raise-concern" class="card-link" data-category="Institutional issues">Report this issue <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="support-card support-card-featured">
+            <div class="support-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"></path></svg>
+            </div>
+            <span class="card-index">04 / OTHER CONCERNS</span>
+            <h3>Something else?</h3>
+            <p>Not sure where your concern fits? Any other student-related concern can be described in your own words, with relevant evidence if uploads are enabled in the form.</p>
+            <a href="#raise-concern" class="card-link" data-category="Other education-related concern">Share your concern <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-wrap" aria-label="Supporting evidence" style="padding: 0 0 68px;">
+        <div style="background:#fff;border:1px solid #dce5f0;border-radius:22px;padding:26px 30px;display:flex;align-items:center;gap:22px;box-shadow:0 16px 44px rgba(17,43,82,.06);flex-wrap:wrap;">
+          <div style="width:52px;height:52px;flex:0 0 auto;border-radius:16px;background:#eaf1fb;color:#102b55;display:grid;place-items:center;font-size:25px;" aria-hidden="true">↥</div>
+          <div style="flex:1;min-width:220px;">
+            <h3 style="margin:0 0 6px;color:#102b55;font-size:20px;">Share supporting files</h3>
+            <p style="margin:0;color:#66758a;font-size:14px;">You may be able to attach photos, screenshots, notices, fee receipts, marksheets, letters, or PDFs through the Google Form. Only upload files relevant to your concern. The form owner must enable file uploads.</p>
+          </div>
+          <a class="button button-primary" href="#raise-concern">Go to submission <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="process-section" id="process">
+        <div class="section-wrap process-layout">
+          <div class="process-intro">
+            <div class="eyebrow eyebrow-light">SIMPLE. CLEAR. STUDENT-CENTRED.</div>
+            <h2>What happens<br>after you submit?</h2>
+            <p>CEC-MVS aims to make it easier for students to share their concerns and understand the next steps.</p>
+            <a class="button button-light" href="#raise-concern">Start your submission <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">01</span>
+              <div><h3>Tell us what happened</h3><p>Describe the issue clearly and attach relevant files if the Google Form includes an upload option.</p></div>
+              <span class="step-check" aria-hidden="true">↗</span>
+            </article>
+            <article class="step">
+              <span class="step-number">02</span>
+              <div><h3>Team review</h3><p>The submitted information can be reviewed by the designated CEC-MVS team, subject to its process and capacity.</p></div>
+              <span class="step-check" aria-hidden="true">↗</span>
+            </article>
+            <article class="step">
+              <span class="step-number">03</span>
+              <div><h3>Follow-up contact</h3><p>If contact details are provided and follow-up is appropriate, the team may contact you for clarification or next steps.</p></div>
+              <span class="step-check" aria-hidden="true">↗</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="complaint-section section-wrap" id="raise-concern">
+        <div class="complaint-panel">
+          <div class="complaint-decoration decoration-one"></div>
+          <div class="complaint-decoration decoration-two"></div>
+          <div class="complaint-content">
+            <div class="eyebrow"><span class="status-dot"></span> YOUR VOICE MATTERS</div>
+            <h2>Report your issue<br><span>and share evidence.</span></h2>
+            <p>Students from any community can report education-related problems here. The Google Form can collect your complaint and, if the form owner enables file uploads, accept supporting photos, screenshots, PDFs, or documents.</p>
+            <div class="complaint-actions">
+              <a id="complaint-button" class="button button-primary button-large" href="#" target="_blank" rel="noopener noreferrer">
+                Submit complaint / upload evidence <span aria-hidden="true">↗</span>
+              </a>
+              <span class="external-note"><span aria-hidden="true">↗</span> Opens Google Forms in a new tab</span>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite">Google Form connection needed: add your published Google Form link to activate submission. File uploads must also be enabled inside Google Forms.</p>
+          </div>
+          <div class="complaint-side" aria-hidden="true">
+            <div class="paper-stack">
+              <div class="paper paper-back"></div>
+              <div class="paper paper-front">
+                <div class="paper-heading"><span></span><span></span></div>
+                <div class="paper-line long"></div><div class="paper-line"></div><div class="paper-line medium"></div>
+                <div class="paper-check"><span>✓</span><div><b></b><i></i></div></div>
+                <div class="paper-line long"></div><div class="paper-line medium"></div>
+                <div class="paper-signature"></div>
+              </div>
+              <div class="paper-badge"><span>✓</span><div><strong>Concern received</strong><small>Submission step</small></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy-section section-wrap" id="privacy">
+        <div class="privacy-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg>
+        </div>
+        <div class="privacy-copy">
+          <div class="eyebrow">PRIVACY &amp; RESPONSIBLE REPORTING</div>
+          <h2>Your information deserves care.</h2>
+          <p>Complaint details may include sensitive personal information. Share only what is necessary and avoid posting private details publicly. Access, storage, retention, and follow-up depend on the settings and privacy practices of the form owner and the organisation.</p>
+        </div>
+        <a class="privacy-link" href="#privacy-details" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-details">Read privacy guidance <span aria-hidden="true">＋</span></a>
+        <div class="privacy-details" id="privacy-details" hidden>
+          <ul>
+            <li>Use accurate information and describe events as clearly as possible.</li>
+            <li>Do not include passwords, bank details, or unrelated sensitive information.</li>
+            <li>Only attach documents that are relevant and that you are permitted to share.</li>
+            <li>Do not assume a submission is anonymous unless the form clearly says so.</li>
+            <li>This website is a reporting channel, not an emergency service or a guarantee of a particular outcome.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-wrap footer-main">
+        <a class="brand footer-brand" href="#home" aria-label="CEC-MVS home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M8 18.5 24 10l16 8.5-16 8.5L8 18.5Z"></path><path d="M14 23v8.2c5.7 4.8 14.3 4.8 20 0V23"></path><path d="M40 19v11"></path></svg>
+          </span>
+          <span class="brand-copy"><strong>CEC-MVS</strong><small>Educational Support &amp; Grievance Cell</small></span>
+        </a>
+        <p>Supporting student voices. Encouraging access, dignity, and fairness in education.</p>
+        <a class="back-top" href="#home">Back to top ↑</a>
+      </div>
+      <div class="section-wrap footer-bottom">
+        <span>© <span id="current-year"></span> CEC-MVS. Please review all information before publishing.</span>
+        <span>Education <i>•</i> Dignity <i>•</i> Equal Opportunity</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+/* CEC-MVS website interactions
+   Add the public Google Form URL in CONFIG.googleFormUrl below.
+*/
+const CONFIG = {
+  // Replace this placeholder with the published Google Form URL.
+  // Example: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform"
+  googleFormUrl: ""
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#primary-nav");
+  const complaintButton = document.querySelector("#complaint-button");
+  const formStatus = document.querySelector("#form-status");
+  const privacyToggle = document.querySelector("#privacy-toggle");
+  const privacyDetails = document.querySelector("#privacy-details");
+  const currentYear = document.querySelector("#current-year");
+
+  if (currentYear) currentYear.textContent = new Date().getFullYear();
+
+  // Responsive navigation menu.
+  if (menuToggle && nav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      nav.classList.toggle("is-open", !isOpen);
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        nav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.focus();
+      }
+    });
+  }
+
+  // Google Form connection. The button stays disabled until a real URL is configured.
+  const formUrl = CONFIG.googleFormUrl.trim();
+  const isValidGoogleForm = /^https:\/\/docs\.google\.com\/forms\/d\/e\/[^/]+\/viewform(?:\?.*)?$/.test(formUrl);
+
+  if (complaintButton && isValidGoogleForm) {
+    complaintButton.href = formUrl;
+    complaintButton.setAttribute("aria-label", "Open the official CEC-MVS complaint form in a new tab");
+    complaintButton.classList.remove("is-unconfigured");
+    if (formStatus) {
+      formStatus.textContent = "Google Forms will open in a new tab. Upload options depend on the settings of your form.";
+      formStatus.classList.add("is-ready");
+    }
+  } else if (complaintButton) {
+    complaintButton.href = "#raise-concern";
+    complaintButton.classList.add("is-unconfigured");
+    complaintButton.setAttribute("aria-describedby", "form-status");
+    complaintButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (formStatus) {
+        formStatus.textContent = "This website is ready, but the Google Form link has not been connected yet. Add the published Google Form URL in the CONFIG section at the bottom of this HTML file.";
+        formStatus.focus?.();
+      }
+    });
+  }
+
+  // Category links can optionally prefill a Google Forms entry field.
+  // To enable prefill, add the form's entry ID and append it to the configured URL:
+  // googleFormUrl: "https://docs.google.com/forms/d/e/FORM_ID/viewform?usp=pp_url&entry.123456789=Educational%20problems"
+  document.querySelectorAll("[data-category]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const category = link.getAttribute("data-category");
+      try {
+        sessionStorage.setItem("cecMvsSelectedCategory", category);
+      } catch (_) {
+        // Session storage may be unavailable; navigation should still work.
+      }
+    });
+  });
+
+  // Expand/collapse the privacy guidance.
+  if (privacyToggle && privacyDetails) {
+    privacyToggle.addEventListener("click", (event) => {
+      event.preventDefault();
+      const isExpanded = privacyToggle.getAttribute("aria-expanded") === "true";
+      privacyToggle.setAttribute("aria-expanded", String(!isExpanded));
+      privacyDetails.hidden = isExpanded;
+      const label = privacyToggle.querySelector("span");
+      if (label) label.textContent = isExpanded ? "＋" : "−";
+    });
+  }
+});
+
+  </script>
+</body>
+</html>
