@@ -4,21 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b50">
-
-<title>MVS | Mulnivasi Vidyarthi Sangh</title>
+<title> MULNIVASI VIDYARTHI SANGH | Government Examinations Information Portal for Students </title>
 
 <style>
-:root {
-    --navy: #102b50;
-    --blue: #246da8;
-    --light: #eef6ff;
-    --white: #ffffff;
-    --text: #26384d;
-    --muted: #718096;
-    --border: #e1eaf3;
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -27,328 +15,202 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f7faff;
-    color: var(--text);
+    background: #f4f8fc;
+    color: #172b4d;
     line-height: 1.6;
 }
 
-.container {
-    width: min(1050px, 92%);
-    margin: auto;
-}
-
 /* HEADER */
-
 header {
-    background: white;
-    border-bottom: 1px solid var(--border);
-    padding: 18px 0;
-}
-
-.header-content {
+    background: #ffffff;
+    padding: 18px 7%;
     display: flex;
     align-items: center;
     gap: 15px;
+    border-bottom: 1px solid #e4edf5;
 }
 
 .logo {
-    height: 55px;
     width: 55px;
-    border-radius: 50%;
-    background: var(--navy);
+    height: 55px;
+    background: #123b68;
     color: white;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: bold;
-    flex-shrink: 0;
 }
 
-.brand h2 {
-    color: var(--navy);
+.header-text h2 {
     font-size: 20px;
+    color: #123b68;
     line-height: 1.3;
 }
 
-.brand p {
-    color: var(--muted);
+.header-text p {
     font-size: 12px;
-    letter-spacing: .5px;
+    color: #6b7c93;
+    letter-spacing: 1px;
 }
 
-/* INTRODUCTION */
-
+/* INTRO */
 .intro {
-    background: var(--light);
-    padding: 48px 0;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
 }
 
-.intro h1 {
-    color: var(--navy);
-    font-size: 29px;
-    margin-bottom: 16px;
+.intro-box {
+    background: #e7f2fc;
+    border-left: 5px solid #2876b9;
+    border-radius: 10px;
+    padding: 25px;
 }
 
-.intro p {
-    max-width: 900px;
-    font-size: 16px;
-    color: #465b72;
-    line-height: 1.9;
+.intro-box p {
+    font-size: 15px;
+    color: #344b65;
 }
 
-/* EXAM UPDATES */
-
-.updates {
-    padding: 65px 0 75px;
+/* EXAM SECTION */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 10px 20px 50px;
 }
 
-.section-title {
-    margin-bottom: 30px;
+.section-heading {
+    margin-bottom: 25px;
 }
 
-.section-title h2 {
-    color: var(--navy);
-    font-size: 27px;
+.section-heading h2 {
+    color: #123b68;
+    font-size: 25px;
 }
 
-.section-title p {
-    color: var(--muted);
-    margin-top: 5px;
+.section-heading p {
+    color: #718096;
     font-size: 14px;
 }
 
 /* POSTER GRID */
-
 .poster-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 25px;
 }
 
 .poster-card {
     background: white;
-    border: 1px solid var(--border);
+    border: 1px solid #e5edf5;
     border-radius: 12px;
     overflow: hidden;
-    transition: .2s;
+    transition: 0.3s;
 }
 
 .poster-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(16,43,80,.09);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(18, 59, 104, 0.10);
 }
 
-.poster-card img {
+.poster-image {
     width: 100%;
-    height: 260px;
-    object-fit: contain;
-    background: #edf3fa;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
     display: block;
+    background: #e7eef6;
 }
 
-.poster-info {
-    padding: 19px;
+.poster-content {
+    padding: 18px;
 }
 
-.poster-info h3 {
+.poster-content h3 {
+    color: #123b68;
     font-size: 18px;
-    color: var(--navy);
     margin-bottom: 8px;
 }
 
-.poster-info p {
-    color: var(--muted);
+.poster-content p {
+    color: #64748b;
     font-size: 14px;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
-.poster-info a {
-    display: inline-block;
-    background: var(--navy);
-    color: white;
-    padding: 9px 16px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.poster-info a:hover {
-    background: var(--blue);
-}
-
-.empty-message {
-    text-align: center;
-    padding: 45px 15px;
-    color: var(--muted);
-    background: white;
-    border: 1px dashed #cbd9e8;
-    border-radius: 10px;
-}
-
-/* ADMIN UPLOAD */
-
-.admin-section {
-    background: var(--light);
-    padding: 55px 0;
-}
-
-.upload-box {
-    max-width: 650px;
-    margin: auto;
-    background: white;
-    border: 1px solid var(--border);
-    padding: 28px;
-    border-radius: 12px;
-}
-
-.upload-box h2 {
-    color: var(--navy);
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-.field {
-    margin-bottom: 17px;
-}
-
-.field label {
+.apply-btn {
     display: block;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-.field input,
-.field textarea {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #d8e3ef;
-    border-radius: 7px;
-    font: inherit;
-    outline: none;
-}
-
-.field input:focus,
-.field textarea:focus {
-    border-color: var(--blue);
-}
-
-.field textarea {
-    height: 95px;
-    resize: vertical;
-}
-
-.add-btn {
-    width: 100%;
-    background: var(--navy);
+    text-align: center;
+    text-decoration: none;
+    background: #164b7d;
     color: white;
-    padding: 13px;
-    border: none;
+    padding: 11px;
     border-radius: 7px;
-    font-size: 15px;
     font-weight: bold;
-    cursor: pointer;
-}
-
-.add-btn:hover {
-    background: var(--blue);
-}
-
-#message {
-    margin-top: 12px;
     font-size: 14px;
+    transition: 0.2s;
+}
+
+.apply-btn:hover {
+    background: #2876b9;
 }
 
 /* FOOTER */
-
 footer {
-    background: #091d37;
+    background: #123b68;
     color: white;
-    padding: 35px 0 18px;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    gap: 25px;
-    flex-wrap: wrap;
-    padding-bottom: 25px;
-}
-
-.footer-content h3 {
-    margin-bottom: 10px;
-    font-size: 17px;
-}
-
-.footer-content p {
-    color: #c1d0df;
-    font-size: 14px;
-    max-width: 420px;
-}
-
-.footer-content a {
-    color: white;
-}
-
-.copyright {
     text-align: center;
-    border-top: 1px solid #29415d;
-    padding-top: 17px;
-    color: #a9bfd6;
-    font-size: 12px;
+    padding: 25px 15px;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+footer a {
+    color: #c6e5ff;
+    text-decoration: none;
 }
 
 /* RESPONSIVE */
-
-@media(max-width: 800px) {
+@media (max-width: 850px) {
     .poster-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media(max-width: 550px) {
-    .brand h2 {
+@media (max-width: 550px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .header-text h2 {
         font-size: 16px;
     }
 
-    .brand p {
-        font-size: 10px;
-    }
-
     .logo {
-        height: 46px;
-        width: 46px;
-        font-size: 17px;
+        width: 48px;
+        height: 48px;
     }
 
     .intro {
-        padding: 35px 0;
+        margin: 22px auto;
     }
 
-    .intro h1 {
-        font-size: 24px;
-    }
-
-    .intro p {
-        font-size: 14px;
-    }
-
-    .updates {
-        padding: 45px 0;
+    .intro-box {
+        padding: 18px;
     }
 
     .poster-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .poster-card img {
-        height: auto;
-        max-height: 430px;
-    }
-
-    .upload-box {
-        padding: 20px;
+    .section-heading h2 {
+        font-size: 22px;
     }
 }
 </style>
@@ -357,294 +219,120 @@ footer {
 <body>
 
 <!-- HEADER -->
-
 <header>
-    <div class="container header-content">
+    <div class="mvs_logo.png">MVS</div>
 
-        <!-- Replace MVS text with your actual logo if available -->
-        <div class="mvs_logo.png">MVS</div>
-
-        <div class="brand">
-            <h2>MULNIVASI VIDYARTHI SANGH</h2>
-            <p>Government Examinations Information Portal</p>
-        </div>
-
+    <div class="header-text">
+        <h2>MULNIVASI VIDYARTHI SANGH</h2>
+        <p>STUDENT INFORMATION PORTAL</p>
     </div>
 </header>
 
 <!-- INTRODUCTION -->
-
 <section class="intro">
-    <div class="container">
-
-        <h1>Welcome to MVS</h1>
-
+    <div class="intro-box">
         <p>
-            MVS – MULNIVASI VIDYARTHI SANGH has launched a dedicated initiative to support and guide
-            students aspiring to pursue Master’s programmes at leading universities, 
-            including DU, JNU, Jamia, HCU, TISS, APU, and other Central Universities.
-
-            Through this initiative, MVS aims to provide students with reliable admission-related information, 
-            proper guidance, and essential resources to help them make informed 
-            decisions and navigate the postgraduate admission process effectively.
+            MVS- MULNIVASI VIDYARTHI SANGH has launched a new initiative
+            to guide students seeking admission to Master’s programmes
+            at universities such as DU, JNU, Jamia, HCU, TISS, APU, and
+            other central universities. For this purpose, we have
+            created a dedicated WhatsApp group to provide
+            admission-related guidance and information.
         </p>
-
     </div>
 </section>
 
-<!-- EXAMINATION POSTERS -->
+<!-- EXAMINATION UPDATES -->
+<main class="container">
 
-<section class="updates">
-    <div class="container">
-
-        <div class="section-title">
-            <h2>Examination & Admission Updates</h2>
-            <p>
-                Explore the latest examination notifications and
-                admission-related information shared by MVS.
-            </p>
-        </div>
-
-        <div class="poster-grid" id="posterGrid">
-
-            <!-- New posters will appear here -->
-
-        </div>
-
+    <div class="section-heading">
+        <h2>Examination & Admission Updates</h2>
+        <p>Explore the latest examination notifications and admission opportunities.</p>
     </div>
-</section>
 
-<!-- UPLOAD SECTION -->
-
-<section class="admin-section">
-    <div class="container">
-
-        <div class="upload-box">
-
-            <h2>Add New Examination Update</h2>
-
-            <form id="uploadForm">
-
-                <div class="field">
-                    <label>Upload Examination Poster</label>
-                    <input type="file" id="posterImage"
-                           accept="image/*" required>
-                </div>
-
-                <div class="field">
-                    <label>Examination / Admission Title</label>
-                    <input type="text" id="posterTitle"
-                           placeholder="Enter examination name" required>
-                </div>
-
-                <div class="field">
-                    <label>Description</label>
-                    <textarea id="posterDescription"
-                              placeholder="Write information about this examination..."
-                              required></textarea>
-                </div>
-
-                <div class="field">
-                    <label>Official Website / Information Link</label>
-                    <input type="url" id="National Testing Agency _ Government of India (2).png"
-                           placeholder="https://exams.nta.nic.in/cuet-pg/" required>
-                </div>
-
-                <button class="add-btn" type="submit">
-                    + Publish Update
-                </button>
-
-                <p id="message"></p>
-
-            </form>
-
-        </div>
+    <div class="poster-grid" id="posterGrid">
+        <!-- Posters will appear here -->
     </div>
-</section>
+
+</main>
 
 <!-- FOOTER -->
-
 <footer>
-    <div class="container">
-
-        <div class="footer-content">
-
-            <div>
-                <h3>MULNIVASI VIDYARTHI SANGH</h3>
-                <p>
-                    An initiative to provide students with
-                    admission-related information, educational
-                    guidance and support.
-                </p>
-            </div>
-
-            <div>
-                <h3>Need Any Help?</h3>
-                <p>
-                    If you face any difficulty or need assistance,
-                    please contact the MVS Team.
-                </p>
-                <p>
-                    Email:
-                    <a href="mailto:mvs@example.com">
-                        mvs@example.com
-                    </a>
-                </p>
-            </div>
-
-        </div>
-
-        <div class="copyright">
-            © <span id="year"></span> Mulnivasi Vidyarthi Sangh.
-            All Rights Reserved.
-        </div>
-
-    </div>
+    <p><strong>MULNIVASI VIDYARTHI SANGH (MVS)</strong></p>
+    <p>If you face any difficulty, please contact the MVS team for assistance.</p>
+    <p>© 2026 MVS. All Rights Reserved.</p>
 </footer>
 
 <script>
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+/*
+  ADMIN-PUBLISHED POSTER DATA
 
-const form = document.getElementById("uploadForm");
-const grid = document.getElementById("posterGrid");
-const message = document.getElementById("message");
+  Add or update poster details here.
+  Members can only view posters and click Apply Now.
+*/
 
-// CREATE POSTER CARD
+const examUpdates = [
+    {
+        title: "CUET (PG) – 2027",
+        description: "Check the admission notification, important dates and application details for CUET (PG) 2027.",
+        image: "National Testing Agency _ Government of India (2).png",
+        link: "https://exams.nta.ac.in/"
+    },
 
-function createPoster(item) {
+    {
+        title: "University Admission Notice",
+        description: "Read the official admission notification and check eligibility and application information.",
+        image: "posters/admission-notice.jpg",
+        link: "https://www.education.gov.in/"
+    },
 
-    const card = document.createElement("div");
+    {
+        title: "Government Examination Update",
+        description: "Get the latest examination notification and visit the official website to apply.",
+        image: "posters/govt-exam.jpg",
+        link: "https://ssc.gov.in/"
+    }
+];
+
+const posterGrid = document.getElementById("posterGrid");
+
+examUpdates.forEach(exam => {
+
+    const card = document.createElement("article");
     card.className = "poster-card";
 
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.title;
+    const image = document.createElement("img");
+    image.className = "poster-image";
+    image.src = exam.image;
+    image.alt = exam.title;
+    image.loading = "lazy";
 
-    const info = document.createElement("div");
-    info.className = "poster-info";
-
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-
-    const description = document.createElement("p");
-    description.textContent = item.description;
-
-    const link = document.createElement("a");
-    link.textContent = "View Details →";
-    link.href = item.link;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    info.append(title, description, link);
-    card.append(img, info);
-
-    grid.appendChild(card);
-}
-
-// LOAD SAVED POSTERS
-
-function loadPosters() {
-
-    const posters = JSON.parse(
-        localStorage.getItem("mvsPosters") || "[]"
-    );
-
-    if (posters.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-message";
-        empty.textContent =
-            "New examination and admission updates will appear here.";
-        grid.appendChild(empty);
-    } else {
-        posters.forEach(createPoster);
-    }
-}
-
-// UPLOAD NEW POSTER
-
-form.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const file = document.getElementById("posterImage").files[0];
-    const title = document.getElementById("posterTitle").value.trim();
-    const description =
-        document.getElementById("posterDescription").value.trim();
-    const link = document.getElementById("posterLink").value.trim();
-
-    if (!file || !file.type.startsWith("image/")) {
-        message.textContent = "Please select a valid image.";
-        return;
-    }
-
-    if (!title || !description || !link) {
-        message.textContent = "Please complete all fields.";
-        return;
-    }
-
-    let url;
-
-    try {
-        url = new URL(link);
-    } catch {
-        message.textContent = "Please enter a valid link.";
-        return;
-    }
-
-    if (!["http:", "https:"].includes(url.protocol)) {
-        message.textContent = "Please enter a valid website link.";
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function() {
-
-        const item = {
-            image: reader.result,
-            title: title,
-            description: description,
-            link: link
-        };
-
-        try {
-
-            const posters = JSON.parse(
-                localStorage.getItem("mvsPosters") || "[]"
-            );
-
-            posters.push(item);
-
-            localStorage.setItem(
-                "mvsPosters",
-                JSON.stringify(posters)
-            );
-
-            grid.innerHTML = "";
-            posters.forEach(createPoster);
-
-            form.reset();
-
-            message.textContent =
-                "Examination update published successfully!";
-
-        } catch(error) {
-
-            message.textContent =
-                "Storage full. Please use a smaller poster image.";
-
-        }
+    image.onerror = () => {
+        image.alt = "Poster image not available";
     };
 
-    reader.readAsDataURL(file);
+    const content = document.createElement("div");
+    content.className = "poster-content";
+
+    const title = document.createElement("h3");
+    title.textContent = exam.title;
+
+    const description = document.createElement("p");
+    description.textContent = exam.description;
+
+    const button = document.createElement("a");
+    button.className = "apply-btn";
+    button.href = exam.link;
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+    button.textContent = "Apply Now";
+
+    content.append(title, description, button);
+    card.append(image, content);
+    posterGrid.appendChild(card);
 
 });
-
-// INITIALIZE
-
-loadPosters();
 
 </script>
 
