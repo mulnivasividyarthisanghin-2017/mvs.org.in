@@ -5,18 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b50">
-<title>MVS | Student Information Portal</title>
+
+<title>MVS | Mulnivasi Vidyarthi Sangh</title>
 
 <style>
 :root {
     --navy: #102b50;
-    --blue: #1769aa;
-    --light: #eaf4ff;
-    --sky: #d5eaff;
+    --blue: #246da8;
+    --light: #eef6ff;
     --white: #ffffff;
-    --text: #24364b;
-    --muted: #6c7d90;
-    --border: #e0eaf4;
+    --text: #26384d;
+    --muted: #718096;
+    --border: #e1eaf3;
 }
 
 * {
@@ -25,411 +25,239 @@
     box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
-
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f6faff;
+    font-family: Arial, sans-serif;
+    background: #f7faff;
     color: var(--text);
     line-height: 1.6;
 }
 
-a { text-decoration: none; color: inherit; }
-
 .container {
-    width: min(1160px, 92%);
+    width: min(1050px, 92%);
     margin: auto;
 }
 
 /* HEADER */
 
 header {
-    background: var(--white);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 3px 18px rgba(16,43,80,.07);
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
 }
 
-.navbar {
-    min-height: 78px;
+.header-content {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--navy);
-}
-
-.logo-icon {
-    width: 45px;
-    height: 45px;
-    background: var(--navy);
-    color: white;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-    font-weight: bold;
-}
-
-.logo h2 { font-size: 21px; }
-.logo small { color: var(--muted); font-size: 11px; }
-
-.nav-links {
-    display: flex;
-    gap: 27px;
-    align-items: center;
-    list-style: none;
-}
-
-.nav-links a {
-    font-size: 14px;
-    font-weight: 600;
-    transition: .2s;
-}
-
-.nav-links a:hover { color: var(--blue); }
-
-.contact-btn, .primary-btn {
-    background: var(--navy);
-    color: white;
-    padding: 12px 21px;
-    border-radius: 8px;
-    font-weight: 600;
-    display: inline-block;
-    border: none;
-    cursor: pointer;
-}
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 26px;
-    color: var(--navy);
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    background: linear-gradient(120deg, #102b50, #1769aa);
-    color: white;
-    padding: 90px 0;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    background: rgba(255,255,255,.06);
+    height: 55px;
+    width: 55px;
     border-radius: 50%;
-    right: -100px;
-    top: -130px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    flex-shrink: 0;
 }
 
-.hero-content {
-    max-width: 760px;
-    position: relative;
-    z-index: 1;
+.brand h2 {
+    color: var(--navy);
+    font-size: 20px;
+    line-height: 1.3;
 }
 
-.hero-label {
-    display: inline-block;
-    background: rgba(255,255,255,.15);
-    padding: 7px 15px;
-    border-radius: 30px;
-    font-size: 13px;
-    margin-bottom: 22px;
+.brand p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .5px;
 }
 
-.hero h1 {
-    font-size: clamp(32px, 5vw, 54px);
-    line-height: 1.2;
-    margin-bottom: 20px;
+/* INTRODUCTION */
+
+.intro {
+    background: var(--light);
+    padding: 48px 0;
 }
 
-.hero p {
-    color: #dcecff;
-    max-width: 650px;
+.intro h1 {
+    color: var(--navy);
+    font-size: 29px;
+    margin-bottom: 16px;
+}
+
+.intro p {
+    max-width: 900px;
     font-size: 16px;
+    color: #465b72;
+    line-height: 1.9;
+}
+
+/* EXAM UPDATES */
+
+.updates {
+    padding: 65px 0 75px;
+}
+
+.section-title {
     margin-bottom: 30px;
 }
 
-.hero-buttons {
-    display: flex;
-    gap: 13px;
-    flex-wrap: wrap;
-}
-
-.hero .primary-btn {
-    background: white;
+.section-title h2 {
     color: var(--navy);
+    font-size: 27px;
 }
 
-.secondary-btn {
-    padding: 12px 21px;
-    border: 1px solid rgba(255,255,255,.7);
-    border-radius: 8px;
-    font-weight: 600;
+.section-title p {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 14px;
 }
 
-/* GENERAL SECTIONS */
+/* POSTER GRID */
 
-section { padding: 75px 0; }
-
-.section-heading {
-    text-align: center;
-    max-width: 650px;
-    margin: 0 auto 40px;
-}
-
-.section-heading span {
-    color: var(--blue);
-    font-weight: bold;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-.section-heading h2 {
-    font-size: clamp(25px, 4vw, 35px);
-    color: var(--navy);
-    margin: 8px 0 10px;
-}
-
-.section-heading p { color: var(--muted); }
-
-/* QUICK INFO */
-
-.info-grid {
+.poster-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 24px;
 }
 
-.info-card {
+.poster-card {
     background: white;
-    padding: 27px;
     border: 1px solid var(--border);
-    border-radius: 13px;
-    transition: .25s;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .2s;
 }
 
-.info-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(16,43,80,.08);
+.poster-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(16,43,80,.09);
 }
 
-.info-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    background: var(--light);
-    border-radius: 11px;
-    font-size: 23px;
-    margin-bottom: 17px;
+.poster-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background: #edf3fa;
+    display: block;
 }
 
-.info-card h3 {
+.poster-info {
+    padding: 19px;
+}
+
+.poster-info h3 {
+    font-size: 18px;
     color: var(--navy);
     margin-bottom: 8px;
 }
 
-.info-card p {
+.poster-info p {
     color: var(--muted);
     font-size: 14px;
+    margin-bottom: 15px;
 }
 
-/* EXAM SECTION */
-
-.exam-section { background: var(--light); }
-
-.exam-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.exam-card {
-    background: white;
-    border-radius: 12px;
-    padding: 24px;
-    border: 1px solid var(--border);
-}
-
-.exam-card .tag {
-    background: #e6f3ff;
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 20px;
-}
-
-.exam-card h3 {
-    margin: 15px 0 8px;
-    color: var(--navy);
-}
-
-.exam-card p {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-.exam-card a {
+.poster-info a {
     display: inline-block;
-    margin-top: 17px;
-    color: var(--blue);
-    font-size: 14px;
+    background: var(--navy);
+    color: white;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 13px;
     font-weight: bold;
 }
 
-/* GALLERY */
-
-.gallery-section { background: white; }
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+.poster-info a:hover {
+    background: var(--blue);
 }
 
-.gallery-card {
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    overflow: hidden;
-    background: white;
-    transition: .25s;
-}
-
-.gallery-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(16,43,80,.10);
-}
-
-.gallery-card img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-    display: block;
-    background: var(--light);
-}
-
-.gallery-content { padding: 21px; }
-
-.gallery-content h3 {
-    color: var(--navy);
-    font-size: 19px;
-    margin-bottom: 9px;
-}
-
-.gallery-content p {
-    font-size: 14px;
+.empty-message {
+    text-align: center;
+    padding: 45px 15px;
     color: var(--muted);
-    margin-bottom: 16px;
+    background: white;
+    border: 1px dashed #cbd9e8;
+    border-radius: 10px;
 }
 
-.gallery-link {
-    color: var(--blue);
-    font-size: 14px;
-    font-weight: bold;
+/* ADMIN UPLOAD */
+
+.admin-section {
+    background: var(--light);
+    padding: 55px 0;
 }
 
-.gallery-link:hover { text-decoration: underline; }
-
-/* UPLOAD PANEL */
-
-.upload-section { background: var(--light); }
-
-.upload-panel {
-    max-width: 750px;
+.upload-box {
+    max-width: 650px;
     margin: auto;
     background: white;
-    padding: 30px;
-    border-radius: 15px;
     border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 12px;
 }
 
-.upload-panel h3 {
+.upload-box h2 {
     color: var(--navy);
+    font-size: 22px;
     margin-bottom: 20px;
 }
 
-.form-group { margin-bottom: 16px; }
+.field {
+    margin-bottom: 17px;
+}
 
-.form-group label {
+.field label {
     display: block;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: bold;
     margin-bottom: 7px;
 }
 
-.form-group input,
-.form-group textarea {
+.field input,
+.field textarea {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #d6e2ef;
-    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #d8e3ef;
+    border-radius: 7px;
     font: inherit;
     outline: none;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
+.field input:focus,
+.field textarea:focus {
     border-color: var(--blue);
 }
 
-.form-group textarea {
-    min-height: 95px;
+.field textarea {
+    height: 95px;
     resize: vertical;
 }
 
-.upload-panel .primary-btn { width: 100%; }
-
-#uploadMessage {
-    margin-top: 12px;
-    font-size: 14px;
-    color: #176b42;
-}
-
-/* CONTACT BANNER */
-
-.contact-section {
+.add-btn {
+    width: 100%;
     background: var(--navy);
     color: white;
-    text-align: center;
-    padding: 65px 20px;
-}
-
-.contact-section h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.contact-section p {
-    color: #d6e7fa;
-    max-width: 600px;
-    margin: 0 auto 22px;
-}
-
-.contact-section a {
-    display: inline-block;
-    padding: 12px 23px;
-    background: white;
-    color: var(--navy);
-    border-radius: 8px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
     font-weight: bold;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: var(--blue);
+}
+
+#message {
+    margin-top: 12px;
+    font-size: 14px;
 }
 
 /* FOOTER */
@@ -448,15 +276,20 @@ footer {
     padding-bottom: 25px;
 }
 
-.footer-content h3 { margin-bottom: 10px; }
+.footer-content h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
 
 .footer-content p {
-    color: #b7c9dd;
+    color: #c1d0df;
     font-size: 14px;
     max-width: 420px;
 }
 
-.footer-content a { color: #dcecff; }
+.footer-content a {
+    color: white;
+}
 
 .copyright {
     text-align: center;
@@ -468,43 +301,55 @@ footer {
 
 /* RESPONSIVE */
 
-@media(max-width: 850px) {
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 78px;
-        left: 0;
-        width: 100%;
-        background: white;
-        flex-direction: column;
-        padding: 25px;
-        box-shadow: 0 10px 20px rgba(0,0,0,.08);
-    }
-
-    .nav-links.active { display: flex; }
-
-    .menu-btn { display: block; }
-    .navbar > .contact-btn { display: none; }
-
-    .info-grid, .exam-grid, .gallery-grid {
+@media(max-width: 800px) {
+    .poster-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media(max-width: 550px) {
-    .hero { padding: 65px 0; }
+    .brand h2 {
+        font-size: 16px;
+    }
 
-    section { padding: 55px 0; }
+    .brand p {
+        font-size: 10px;
+    }
 
-    .info-grid, .exam-grid, .gallery-grid {
+    .logo {
+        height: 46px;
+        width: 46px;
+        font-size: 17px;
+    }
+
+    .intro {
+        padding: 35px 0;
+    }
+
+    .intro h1 {
+        font-size: 24px;
+    }
+
+    .intro p {
+        font-size: 14px;
+    }
+
+    .updates {
+        padding: 45px 0;
+    }
+
+    .poster-grid {
         grid-template-columns: 1fr;
     }
 
-    .gallery-card img { height: 220px; }
+    .poster-card img {
+        height: auto;
+        max-height: 430px;
+    }
 
-    .upload-panel { padding: 20px; }
-
-    .contact-section h2 { font-size: 25px; }
+    .upload-box {
+        padding: 20px;
+    }
 }
 </style>
 </head>
@@ -514,324 +359,106 @@ footer {
 <!-- HEADER -->
 
 <header>
-    <div class="container navbar">
+    <div class="container header-content">
 
-        <a href="#" class="logo">
-            <div class="logo-icon">MVS</div>
-            <div>
-                <h2>MULNIVASI VIDYARTHI SANGH</h2>
-                <small>Student Information & Support Portal</small>
-            </div>
-        </a>
+        <!-- Replace MVS text with your actual logo if available -->
+        <div class="logo">MVS</div>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About MVS</a></li>
-            <li><a href="#exams">Examinations</a></li>
-            <li><a href="#resources">Resources</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <a href="#contact" class="contact-btn">Get Support</a>
+        <div class="brand">
+            <h2>MULNIVASI VIDYARTHI SANGH</h2>
+            <p>STUDENT INFORMATION PORTAL</p>
+        </div>
 
     </div>
 </header>
 
-<!-- HERO SECTION -->
+<!-- INTRODUCTION -->
 
-<div class="hero" id="home">
-    <div class="container">
-        <div class="hero-content">
-
-            <span class="hero-label">
-                MVS Student Information Portal
-            </span>
-
-            <h1>
-                Your Education.<br>
-                Your Opportunities.<br>
-                Your Future.
-            </h1>
-
-            <p>
-                Stay informed about government examinations, admissions,
-                scholarships and educational opportunities. MVS is committed
-                to helping students access information, guidance and support.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#exams" class="primary-btn">
-                    Explore Opportunities
-                </a>
-
-                <a href="#about" class="secondary-btn">
-                    Know About MVS
-                </a>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-<!-- ABOUT MVS -->
-
-<section id="about">
+<section class="intro">
     <div class="container">
 
-        <div class="section-heading">
-            <span>Who We Are</span>
-            <h2>How MVS Supports Students</h2>
-            <p>
-                Our objective is to connect students with educational
-                opportunities and provide the necessary information
-                and guidance.
-            </p>
-        </div>
+        <h1>Welcome to MVS</h1>
 
-        <div class="info-grid">
+        <p>
+            MVS- MULNIVASI VIDYARTHI SANGH has launched a new initiative
+            to guide students seeking admission to Master’s programmes
+            at universities such as DU, JNU, Jamia, HCU, TISS, APU,
+            and other central universities. For this purpose, we have
+            created a dedicated WhatsApp group to provide admission-related
+            guidance and information.
+        </p>
 
-            <div class="info-card">
-                <div class="info-icon">📚</div>
-                <h3>Exam Information</h3>
-                <p>
-                    Information about government examinations,
-                    eligibility, application dates and official notifications.
-                </p>
-            </div>
-
-            <div class="info-card">
-                <div class="info-icon">🎓</div>
-                <h3>Educational Guidance</h3>
-                <p>
-                    Helping students understand admission processes,
-                    educational opportunities and career pathways.
-                </p>
-            </div>
-
-            <div class="info-card">
-                <div class="info-icon">🤝</div>
-                <h3>Student Support</h3>
-                <p>
-                    Connecting members with available guidance,
-                    resources and organisational support.
-                </p>
-            </div>
-
-        </div>
     </div>
 </section>
 
-<!-- EXAMINATIONS -->
+<!-- EXAMINATION POSTERS -->
 
-<section class="exam-section" id="exams">
+<section class="updates">
     <div class="container">
 
-        <div class="section-heading">
-            <span>Stay Updated</span>
-            <h2>Government Exams & Opportunities</h2>
+        <div class="section-title">
+            <h2>Examination & Admission Updates</h2>
             <p>
-                Explore important examinations and educational
-                opportunities. Always verify details through official sources.
+                Explore the latest examination notifications and
+                admission-related information shared by MVS.
             </p>
         </div>
 
-        <div class="exam-grid">
+        <div class="poster-grid" id="posterGrid">
 
-            <div class="exam-card">
-                <span class="tag">ENTRANCE EXAM</span>
-                <h3>CUET Examination</h3>
-                <p>
-                    Information related to undergraduate and
-                    postgraduate university entrance examinations.
-                </p>
-                <a href="https://exams.nta.nic.in/" target="_blank" rel="noopener">
-                    Official Website →
-                </a>
-            </div>
-
-            <div class="exam-card">
-                <span class="tag">COMPETITIVE EXAM</span>
-                <h3>UPSC Examination</h3>
-                <p>
-                    Information about Civil Services and other
-                    competitive examinations conducted by UPSC.
-                </p>
-                <a href="https://upsc.gov.in/" target="_blank" rel="noopener">
-                    Official Website →
-                </a>
-            </div>
-
-            <div class="exam-card">
-                <span class="tag">RECRUITMENT</span>
-                <h3>SSC Examination</h3>
-                <p>
-                    Updates regarding SSC recruitment examinations,
-                    eligibility and application procedures.
-                </p>
-                <a href="https://ssc.gov.in/" target="_blank" rel="noopener">
-                    Official Website →
-                </a>
-            </div>
+            <!-- New posters will appear here -->
 
         </div>
-    </div>
-</section>
 
-<!-- RESOURCES / IMAGE GALLERY -->
-
-<section class="gallery-section" id="resources">
-    <div class="container">
-
-        <div class="section-heading">
-            <span>Information & Resources</span>
-            <h2>Explore Our Resources</h2>
-            <p>
-                Access important information, guidance materials,
-                educational updates and MVS support activities.
-            </p>
-        </div>
-
-        <div class="gallery-grid" id="galleryGrid">
-
-            <!-- SAMPLE CARD 1 -->
-
-            <div class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700"
-                     alt="Examination preparation">
-
-                <div class="gallery-content">
-                    <h3>Government Exam Updates</h3>
-                    <p>
-                        Get information about upcoming government
-                        examinations, notifications and important dates.
-                    </p>
-                    <a class="gallery-link"
-                       href="https://ssc.gov.in/"
-                       target="_blank" rel="noopener">
-                        Explore Information →
-                    </a>
-                </div>
-            </div>
-
-            <!-- SAMPLE CARD 2 -->
-
-            <div class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700"
-                     alt="University education">
-
-                <div class="gallery-content">
-                    <h3>Admission Guidance</h3>
-                    <p>
-                        Explore admission opportunities, entrance
-                        examinations and university-related information.
-                    </p>
-                    <a class="gallery-link"
-                       href="https://www.nta.ac.in/"
-                       target="_blank" rel="noopener">
-                        Explore Information →
-                    </a>
-                </div>
-            </div>
-
-            <!-- SAMPLE CARD 3 -->
-
-            <div class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700"
-                     alt="Student guidance">
-
-                <div class="gallery-content">
-                    <h3>Scholarship Information</h3>
-                    <p>
-                        Learn about available scholarship schemes,
-                        eligibility conditions and application processes.
-                    </p>
-                    <a class="gallery-link"
-                       href="https://scholarships.gov.in/"
-                       target="_blank" rel="noopener">
-                        Explore Information →
-                    </a>
-                </div>
-            </div>
-
-        </div>
     </div>
 </section>
 
 <!-- UPLOAD SECTION -->
 
-<section class="upload-section" id="upload">
+<section class="admin-section">
     <div class="container">
 
-        <div class="section-heading">
-            <span>Manage Resources</span>
-            <h2>Add New Information</h2>
-            <p>
-                Add a photo, write its description and attach the
-                relevant information link.
-            </p>
-        </div>
+        <div class="upload-box">
 
-        <div class="upload-panel">
-
-            <h3>Upload New Resource</h3>
+            <h2>Add New Examination Update</h2>
 
             <form id="uploadForm">
 
-                <div class="form-group">
-                    <label for="photo">Select Photo</label>
-                    <input type="file" id="photo"
+                <div class="field">
+                    <label>Upload Examination Poster</label>
+                    <input type="file" id="posterImage"
                            accept="image/*" required>
                 </div>
 
-                <div class="form-group">
-                    <label for="title">Resource Title</label>
-                    <input type="text" id="title"
-                           placeholder="e.g. Government Exam Updates" required>
+                <div class="field">
+                    <label>Examination / Admission Title</label>
+                    <input type="text" id="posterTitle"
+                           placeholder="Enter examination name" required>
                 </div>
 
-                <div class="form-group">
-                    <label for="description">Description</label>
-                    <textarea id="description"
-                              placeholder="Write what MVS provides in this resource..."
+                <div class="field">
+                    <label>Description</label>
+                    <textarea id="posterDescription"
+                              placeholder="Write information about this examination..."
                               required></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label for="link">Information Link</label>
-                    <input type="url" id="link"
+                <div class="field">
+                    <label>Official Website / Information Link</label>
+                    <input type="url" id="posterLink"
                            placeholder="https://example.com" required>
                 </div>
 
-                <button type="submit" class="primary-btn">
-                    + Add Resource
+                <button class="add-btn" type="submit">
+                    + Publish Update
                 </button>
 
-                <p id="uploadMessage"></p>
+                <p id="message"></p>
 
             </form>
+
         </div>
     </div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact-section" id="contact">
-
-    <h2>Need Any Help or Assistance?</h2>
-
-    <p>
-        If you face any difficulty accessing information,
-        understanding an examination or using this portal,
-        feel free to contact the MVS Team.
-    </p>
-
-    <!-- Replace the email address below -->
-    <a href="mailto:mvs@example.com">
-        Contact MVS Team →
-    </a>
-
 </section>
 
 <!-- FOOTER -->
@@ -844,16 +471,17 @@ footer {
             <div>
                 <h3>MULNIVASI VIDYARTHI SANGH</h3>
                 <p>
-                    Connecting students with educational information,
-                    opportunities and guidance for a better future.
+                    An initiative to provide students with
+                    admission-related information, educational
+                    guidance and support.
                 </p>
             </div>
 
             <div>
-                <h3>Need Assistance?</h3>
+                <h3>Need Any Help?</h3>
                 <p>
-                    For any queries, technical difficulties or
-                    information-related assistance, contact the MVS Team.
+                    If you face any difficulty or need assistance,
+                    please contact the MVS Team.
                 </p>
                 <p>
                     Email:
@@ -875,104 +503,97 @@ footer {
 
 <script>
 
-// MOBILE MENU
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
-    menuBtn.textContent =
-        navLinks.classList.contains("active") ? "✕" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuBtn.textContent = "☰";
-    });
-});
-
-// CURRENT YEAR
-
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-// RESOURCE UPLOAD SYSTEM
+const form = document.getElementById("uploadForm");
+const grid = document.getElementById("posterGrid");
+const message = document.getElementById("message");
 
-const uploadForm = document.getElementById("uploadForm");
-const galleryGrid = document.getElementById("galleryGrid");
-const uploadMessage = document.getElementById("uploadMessage");
+// CREATE POSTER CARD
 
-// Load previously saved resources
-
-function loadResources() {
-    const resources = JSON.parse(
-        localStorage.getItem("mvsResources") || "[]"
-    );
-
-    resources.forEach(resource => {
-        createCard(resource);
-    });
-}
-
-// Create resource card
-
-function createCard(resource) {
+function createPoster(item) {
 
     const card = document.createElement("div");
-    card.className = "gallery-card";
+    card.className = "poster-card";
 
     const img = document.createElement("img");
-    img.src = resource.image;
-    img.alt = resource.title;
+    img.src = item.image;
+    img.alt = item.title;
 
-    const content = document.createElement("div");
-    content.className = "gallery-content";
+    const info = document.createElement("div");
+    info.className = "poster-info";
 
-    const heading = document.createElement("h3");
-    heading.textContent = resource.title;
+    const title = document.createElement("h3");
+    title.textContent = item.title;
 
     const description = document.createElement("p");
-    description.textContent = resource.description;
+    description.textContent = item.description;
 
     const link = document.createElement("a");
-    link.className = "gallery-link";
-    link.textContent = "Explore Information →";
-    link.href = resource.link;
+    link.textContent = "View Details →";
+    link.href = item.link;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
 
-    content.append(heading, description, link);
-    card.append(img, content);
+    info.append(title, description, link);
+    card.append(img, info);
 
-    galleryGrid.appendChild(card);
+    grid.appendChild(card);
 }
 
-// Save uploaded resource
+// LOAD SAVED POSTERS
 
-uploadForm.addEventListener("submit", function(e) {
+function loadPosters() {
+
+    const posters = JSON.parse(
+        localStorage.getItem("mvsPosters") || "[]"
+    );
+
+    if (posters.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-message";
+        empty.textContent =
+            "New examination and admission updates will appear here.";
+        grid.appendChild(empty);
+    } else {
+        posters.forEach(createPoster);
+    }
+}
+
+// UPLOAD NEW POSTER
+
+form.addEventListener("submit", function(e) {
 
     e.preventDefault();
 
-    const file = document.getElementById("photo").files[0];
-    const title = document.getElementById("title").value.trim();
+    const file = document.getElementById("posterImage").files[0];
+    const title = document.getElementById("posterTitle").value.trim();
     const description =
-        document.getElementById("description").value.trim();
-    const link = document.getElementById("link").value.trim();
+        document.getElementById("posterDescription").value.trim();
+    const link = document.getElementById("posterLink").value.trim();
 
     if (!file || !file.type.startsWith("image/")) {
-        uploadMessage.textContent = "Please select a valid image.";
+        message.textContent = "Please select a valid image.";
         return;
     }
 
     if (!title || !description || !link) {
-        uploadMessage.textContent = "Please fill all fields.";
+        message.textContent = "Please complete all fields.";
         return;
     }
 
-    if (!["http:", "https:"].includes(new URL(link).protocol)) {
-        uploadMessage.textContent = "Please enter a valid website link.";
+    let url;
+
+    try {
+        url = new URL(link);
+    } catch {
+        message.textContent = "Please enter a valid link.";
+        return;
+    }
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+        message.textContent = "Please enter a valid website link.";
         return;
     }
 
@@ -980,7 +601,7 @@ uploadForm.addEventListener("submit", function(e) {
 
     reader.onload = function() {
 
-        const resource = {
+        const item = {
             image: reader.result,
             title: title,
             description: description,
@@ -988,28 +609,30 @@ uploadForm.addEventListener("submit", function(e) {
         };
 
         try {
-            const resources = JSON.parse(
-                localStorage.getItem("mvsResources") || "[]"
+
+            const posters = JSON.parse(
+                localStorage.getItem("mvsPosters") || "[]"
             );
 
-            resources.push(resource);
+            posters.push(item);
 
             localStorage.setItem(
-                "mvsResources",
-                JSON.stringify(resources)
+                "mvsPosters",
+                JSON.stringify(posters)
             );
 
-            createCard(resource);
+            grid.innerHTML = "";
+            posters.forEach(createPoster);
 
-            uploadForm.reset();
+            form.reset();
 
-            uploadMessage.textContent =
-                "Resource added successfully!";
+            message.textContent =
+                "Examination update published successfully!";
 
         } catch(error) {
 
-            uploadMessage.textContent =
-                "Storage is full. Please use a smaller image.";
+            message.textContent =
+                "Storage full. Please use a smaller poster image.";
 
         }
     };
@@ -1020,7 +643,7 @@ uploadForm.addEventListener("submit", function(e) {
 
 // INITIALIZE
 
-loadResources();
+loadPosters();
 
 </script>
 
