@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> MULNIVASI VIDYARTHI SANGH | Government Examinations Information Portal for Students </title>
+
+<title>MULNIVASI VIDYARTHI SANGH | Government Examinations Information Portal for Students</title>
 
 <style>
 * {
@@ -26,27 +27,42 @@ header {
     padding: 18px 7%;
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 18px;
     border-bottom: 1px solid #e4edf5;
 }
 
 .logo {
-    width: 55px;
-    height: 55px;
-    background: #123b68;
-    color: white;
-    border-radius: 12px;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 19px;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-fallback {
+    display: none;
+    width: 65px;
+    height: 65px;
+    background: #123b68;
+    color: white;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
     font-weight: bold;
+    font-size: 20px;
 }
 
 .header-text h2 {
     font-size: 20px;
     color: #123b68;
-    line-height: 1.3;
+    line-height: 1.4;
 }
 
 .header-text p {
@@ -55,7 +71,7 @@ header {
     letter-spacing: 1px;
 }
 
-/* INTRO */
+/* INTRODUCTION */
 .intro {
     max-width: 1100px;
     margin: 35px auto;
@@ -72,9 +88,10 @@ header {
 .intro-box p {
     font-size: 15px;
     color: #344b65;
+    line-height: 1.8;
 }
 
-/* EXAM SECTION */
+/* EXAMINATION SECTION */
 .container {
     max-width: 1100px;
     margin: auto;
@@ -118,9 +135,21 @@ header {
 .poster-image {
     width: 100%;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
     background: #e7eef6;
+}
+
+.image-fallback {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: #e7eef6;
+    color: #52677e;
 }
 
 .poster-content {
@@ -157,6 +186,16 @@ header {
     background: #2876b9;
 }
 
+.link-unavailable {
+    display: block;
+    text-align: center;
+    background: #edf2f7;
+    color: #64748b;
+    padding: 11px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
 /* FOOTER */
 footer {
     background: #123b68;
@@ -170,11 +209,6 @@ footer p {
     margin: 4px 0;
 }
 
-footer a {
-    color: #c6e5ff;
-    text-decoration: none;
-}
-
 /* RESPONSIVE */
 @media (max-width: 850px) {
     .poster-grid {
@@ -185,15 +219,21 @@ footer a {
 @media (max-width: 550px) {
     header {
         padding: 15px 5%;
+        gap: 12px;
+    }
+
+    .logo,
+    .logo-fallback {
+        width: 50px;
+        height: 50px;
     }
 
     .header-text h2 {
-        font-size: 16px;
+        font-size: 15px;
     }
 
-    .logo {
-        width: 48px;
-        height: 48px;
+    .header-text p {
+        font-size: 10px;
     }
 
     .intro {
@@ -202,6 +242,10 @@ footer a {
 
     .intro-box {
         padding: 18px;
+    }
+
+    .intro-box p {
+        font-size: 14px;
     }
 
     .poster-grid {
@@ -220,24 +264,41 @@ footer a {
 
 <!-- HEADER -->
 <header>
-    <div class="mvs_logo.png"> MULNIVASI VIDYARTHI SANGH </div>
+
+    <div class="logo">
+        <img
+            src="mvs_logo.png"
+            alt="MVS Logo"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+        >
+
+        <div class="logo-fallback" id="logoFallback">
+            MVS
+        </div>
+    </div>
 
     <div class="header-text">
-        <h2>Government Examinations Information Portal for Students</h2> 
-        <p>MULNIVASI VIDYARTHI SANGH </p>
+        <h2>Government Examinations Information Portal for Students</h2>
+        <p>MULNIVASI VIDYARTHI SANGH</p>
     </div>
+
 </header>
 
 <!-- INTRODUCTION -->
 <section class="intro">
+
     <div class="intro-box">
         <p>
-MVS – MULNIVASI VIDYARTHI SANGH has launched a dedicated educational initiative to support and guide students aspiring to pursue Master’s programmes at reputed universities across India, including Delhi University (DU), Jawaharlal Nehru University (JNU), Jamia Millia Islamia, University of Hyderabad (HCU), Tata Institute of Social Sciences (TISS), Azim Premji University (APU), and other Central Universities.
-The initiative aims to make the postgraduate admission process more accessible and transparent by providing students with timely information, proper guidance, and essential resources at every stage of admission. It will help students stay informed about entrance examinations, application procedures, eligibility criteria, important dates, university updates, and other admission-related developments.
-Through this collective effort, MVS seeks to create an informative and supportive platform where students can access the right guidance, explore higher education opportunities, and make informed decisions about their academic and professional futures.
-Our objective is to ensure that every aspiring student has access to the information, guidance, and opportunities needed to pursue higher education with confidence.
+            MVS – MULNIVASI VIDYARTHI SANGH has launched a dedicated educational initiative to support and guide students aspiring to pursue Master’s programmes at reputed universities across India, including Delhi University (DU), Jawaharlal Nehru University (JNU), Jamia Millia Islamia, University of Hyderabad (HCU), Tata Institute of Social Sciences (TISS), Azim Premji University (APU), and other Central Universities.
+
+            The initiative aims to make the postgraduate admission process more accessible and transparent by providing students with timely information, proper guidance, and essential resources at every stage of admission. It will help students stay informed about entrance examinations, application procedures, eligibility criteria, important dates, university updates, and other admission-related developments.
+
+            Through this collective effort, MVS seeks to create an informative and supportive platform where students can access the right guidance, explore higher education opportunities, and make informed decisions about their academic and professional futures.
+
+            Our objective is to ensure that every aspiring student has access to the information, guidance, and opportunities needed to pursue higher education with confidence.
         </p>
     </div>
+
 </section>
 
 <!-- EXAMINATION UPDATES -->
@@ -249,7 +310,7 @@ Our objective is to ensure that every aspiring student has access to the informa
     </div>
 
     <div class="poster-grid" id="posterGrid">
-        <!-- Posters will appear here -->
+        <!-- Posters will be displayed here -->
     </div>
 
 </main>
@@ -263,37 +324,44 @@ Our objective is to ensure that every aspiring student has access to the informa
 
 <script>
 
-/*
-  ADMIN-PUBLISHED POSTER DATA
-
-  Add or update poster details here.
-  Members can only view posters and click Apply Now.
-*/
+/* ADMIN-PUBLISHED POSTER DATA */
 
 const examUpdates = [
+
     {
         title: "CUET (PG) 2027 – Registration Open",
-        description: "The National Testing Agency (NTA) has opened registrations for CUET (PG) 2027. 
-                    Students can apply online from 21 December 2026 to 11 January 2027. 
-                    The examination will begin from 2 March 2027 onwards.",
+
+        description: `The National Testing Agency (NTA) has opened registrations for CUET (PG) 2027. Students can apply online from 21 December 2026 to 11 January 2027. The examination will begin from 2 March 2027 onwards.`,
+
         image: "National Testing Agency _ Government of India (2).png",
+
         link: "https://exams.nta.nic.in/cuet-pg/"
     },
 
     {
         title: "University Admission Notice",
+
         description: "Read the official admission notification and check eligibility and application information.",
+
         image: "saty with us.png",
-        link: "" 
+
+        link: ""
     },
 
     {
         title: "Government Examination Update",
+
         description: "Get the latest examination notification and visit the official website to apply.",
+
         image: "saty with us.png",
+
         link: ""
     }
+
 ];
+
+
+/* DISPLAY POSTERS */
 
 const posterGrid = document.getElementById("posterGrid");
 
@@ -302,16 +370,24 @@ examUpdates.forEach(exam => {
     const card = document.createElement("article");
     card.className = "poster-card";
 
+    // Poster image
     const image = document.createElement("img");
     image.className = "poster-image";
     image.src = exam.image;
     image.alt = exam.title;
     image.loading = "lazy";
 
-    image.onerror = () => {
-        image.alt = "Poster image not available";
+    // Image fallback
+    const fallback = document.createElement("div");
+    fallback.className = "image-fallback";
+    fallback.textContent = "Poster image could not be loaded. Please check the image filename.";
+
+    image.onerror = function() {
+        image.style.display = "none";
+        fallback.style.display = "flex";
     };
 
+    // Content
     const content = document.createElement("div");
     content.className = "poster-content";
 
@@ -321,15 +397,28 @@ examUpdates.forEach(exam => {
     const description = document.createElement("p");
     description.textContent = exam.description;
 
-    const button = document.createElement("a");
-    button.className = "apply-btn";
-    button.href = exam.link;
-    button.target = "_blank";
-    button.rel = "noopener noreferrer";
-    button.textContent = "Apply Now";
+    // Apply button or link notice
+    if (exam.link && exam.link.trim() !== "") {
 
-    content.append(title, description, button);
-    card.append(image, content);
+        const button = document.createElement("a");
+        button.className = "apply-btn";
+        button.href = exam.link;
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
+        button.textContent = "Apply Now";
+
+        content.append(title, description, button);
+
+    } else {
+
+        const notice = document.createElement("div");
+        notice.className = "link-unavailable";
+        notice.textContent = "Application link will be updated soon";
+
+        content.append(title, description, notice);
+    }
+
+    card.append(image, fallback, content);
     posterGrid.appendChild(card);
 
 });
