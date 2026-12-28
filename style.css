@@ -1,4 +1,4 @@
-<style>
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
@@ -1376,9 +1376,9 @@ header {
     nav ul li ul { position: static; display: none; }
     .hero h2 { font-size: 26px; }
   }
-</style>
 
-<style>
+
+
 
 /* SECTION */
 .gallery-section{
@@ -1520,4 +1520,54 @@ header {
     font-size:45px;
     cursor:pointer;
 }
-</style>
+
+
+/* MOBILE NAVIGATION DROPDOWN FIX - preserves desktop hover behavior */
+@media screen and (max-width: 768px) {
+    nav {
+        overflow: visible;
+    }
+
+    nav > ul {
+        flex-direction: column;
+        width: 100%;
+        padding: 0;
+    }
+
+    nav > ul > li {
+        width: 100%;
+    }
+
+    nav > ul > li > a {
+        display: block;
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    /* Keep submenus hidden until their parent is focused/tapped. */
+    nav ul li ul {
+        display: none;
+        position: static;
+        width: 100%;
+        min-width: 100%;
+        background: var(--navy);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: none;
+    }
+
+    nav ul li:hover > ul,
+    nav ul li:focus-within > ul {
+        display: block;
+    }
+
+    nav ul li ul li,
+    nav ul li ul li a {
+        width: 100%;
+    }
+
+    nav ul li ul li a {
+        padding: 12px 35px;
+        white-space: normal;
+    }
+}
+
