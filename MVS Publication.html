@@ -1,243 +1,1333 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MVS Digital Library — publications and study resources.">
-  <title>MVS Digital Library | Publications</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
- :root{--navy:#101F42;--deep:#19366A;--blue:#2864B8;--sky:#75A9F0;--white:#fff;--ink:#17233d;--muted:#6e7890;--line:#e7ebf2;--pale:#f4f7fc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",sans-serif}.announcement{height:32px;background:var(--navy);color:#dce7fa;text-align:center;font-size:10px;letter-spacing:1.65px;font-weight:700;padding:9px 16px}.announcement span{color:var(--sky);padding:0 8px}.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1180px)/2),5.5%);background:#fff;border-bottom:1px solid #eef1f6;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.brand-mark{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 15px Manrope;letter-spacing:-.5px;box-shadow:0 7px 18px #101f4220}.brand-copy{display:flex;flex-direction:column;gap:3px}.brand-copy strong{font-size:15px;font-weight:800}.brand-copy small{font-size:9px;letter-spacing:1.15px;color:#78839a;font-weight:700}.site-header nav{display:flex;align-items:center;gap:34px}.site-header nav a{font-size:13px;color:#59647b;text-decoration:none;font-weight:600}.site-header nav a:hover,.site-header nav a.active{color:var(--blue)}.menu-toggle{display:none;border:0;background:none;font-size:24px;color:var(--navy)}
-.hero{max-width:1180px;margin:auto;padding:84px 20px 75px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;min-height:535px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:800;display:flex;align-items:center;gap:9px}.eyebrow>span{width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px #75a9f025}.hero h1{font:800 clamp(42px,5vw,66px)/1.08 Manrope,sans-serif;letter-spacing:-3px;color:var(--navy);margin:23px 0 18px}.hero h1 em{font-style:normal;color:var(--blue)}.hero-content>p{max-width:510px;color:#6d7890;font-size:15px;line-height:1.85;margin:0}.hero-actions{display:flex;align-items:center;gap:14px;margin-top:29px}.btn{border:0;border-radius:9px;padding:14px 19px;display:inline-flex;align-items:center;justify-content:center;gap:18px;text-decoration:none;font:700 12px "DM Sans";cursor:pointer;transition:.2s}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px #2864b82c}.btn-primary:hover{background:var(--deep);transform:translateY(-2px)}.btn-quiet{background:#f0f4fa;color:var(--navy)}.btn-quiet:hover{background:#e4ebf6}.hero-note{margin-top:34px;font-size:11px;color:#7c879c;display:flex;align-items:center;gap:9px}.note-icon{color:var(--blue);font-size:17px}.hero-art{height:365px;position:relative;display:grid;place-items:center;background:linear-gradient(140deg,#f4f7fd,#eaf1fc);border-radius:28px;overflow:hidden}.art-glow{position:absolute;width:290px;height:290px;border-radius:50%;background:#75a9f03d;filter:blur(15px)}.orbit{position:absolute;border:1px solid #2864b82b;border-radius:50%;transform:rotate(-25deg)}.orbit-one{width:440px;height:200px}.orbit-two{width:380px;height:280px;transform:rotate(45deg)}.book-stack{position:relative;width:210px;height:245px;filter:drop-shadow(0 25px 18px #142b5325)}.book{position:absolute;width:174px;height:220px;border-radius:5px 13px 13px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:inset 7px 0 0 #ffffff16,inset 9px 0 0 #071b3c20}.book-back{background:#19366a;transform:rotate(-13deg) translate(-18px,3px);font:800 27px Manrope}.book-back small,.book-mid small{font-size:7px;letter-spacing:1.6px;margin-top:8px}.book-mid{background:#2864b8;transform:rotate(9deg) translate(25px,0);font:800 24px Manrope}.book-front{background:linear-gradient(145deg,#101f42,#234d8a);transform:rotate(-2deg);border:1px solid #ffffff30}.book-symbol{font-size:23px;color:#9ec4ff;margin-bottom:13px}.book-front strong{font:800 34px Manrope}.book-front small{font-size:7px;letter-spacing:1.3px;margin-top:10px}.book-front b{position:absolute;bottom:17px;font-size:7px;letter-spacing:1.5px;color:#a9c8f7}.floating-tag{position:absolute;background:#fff;border:1px solid #e6ebf4;border-radius:9px;padding:11px 14px;box-shadow:0 9px 25px #162e5412;color:#52617c;font-size:10px;font-weight:700;letter-spacing:.5px}.tag-top{top:43px;right:25px}.tag-bottom{bottom:37px;left:25px;display:flex;align-items:center;gap:9px}.tag-bottom span{background:#eaf1fc;color:var(--blue);padding:5px 7px;border-radius:5px;font-size:9px}
-.stats-strip{border-top:1px solid #edf0f5;border-bottom:1px solid #edf0f5;display:flex;justify-content:center;gap:clamp(40px,10vw,145px);padding:24px 20px}.stats-strip div{display:flex;align-items:center;gap:12px}.stats-strip strong{font:800 20px Manrope;color:var(--blue)}.stats-strip span{font-size:11px;color:#778198}
-.section-wrap{max-width:1180px;margin:auto;padding:88px 20px 82px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px}.section-heading h2,.about-band h2{font:800 clamp(30px,3.5vw,42px)/1.2 Manrope;color:var(--navy);letter-spacing:-1.5px;margin:12px 0 9px}.section-heading h2 span{color:var(--blue)}.section-heading p{font-size:13px;color:#78839a;margin:0}.library-tools{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.search-box{width:270px;height:42px;border:1px solid #e1e7f0;border-radius:8px;display:flex;align-items:center;padding:0 12px;gap:9px}.search-box span{font-size:22px;color:#8190a9}.search-box input{border:0;outline:0;width:100%;font:12px "DM Sans";color:var(--ink)}.count-label{font-size:9px;letter-spacing:1.4px;color:#8b95a8;font-weight:800}.filter-row{display:flex;gap:9px;margin:34px 0 22px;flex-wrap:wrap}.filter-row span{font-size:10px;font-weight:700;padding:9px 13px;border-radius:6px;background:#f3f6fb;color:#78849a}.filter-row .filter-active{background:var(--navy);color:#fff}.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.book-card{border:1px solid #e7ebf2;border-radius:13px;overflow:hidden;background:#fff;transition:.25s;min-width:0}.book-card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #142b5310;border-color:#cbd9ee}.cover{height:180px;background:linear-gradient(135deg,#101f42,#2864b8);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.cover:before,.cover:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;width:210px;height:210px}.cover:after{width:155px;height:155px}.cover-number{position:absolute;top:15px;left:16px;color:#ffffff9a;font-size:9px;letter-spacing:1.5px;font-weight:700}.cover-inner{z-index:1;text-align:center;color:white;padding:20px}.cover-inner .cover-symbol{font-size:22px;color:#a8caff}.cover-inner strong{display:block;font:800 21px Manrope;margin:9px 0 7px}.cover-inner small{font-size:8px;letter-spacing:1.4px;color:#c3d9fa}.cover-2{background:linear-gradient(135deg,#19366a,#75a9f0)}.cover-3{background:linear-gradient(135deg,#14284e,#3977c8)}.cover-4{background:linear-gradient(135deg,#1b3c72,#2864b8)}.cover-5{background:linear-gradient(135deg,#101f42,#426ca9)}.cover-6{background:linear-gradient(135deg,#234b83,#75a9f0)}.book-info{padding:18px}.book-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.category-pill{font-size:8px;letter-spacing:.6px;text-transform:uppercase;color:var(--blue);font-weight:800;background:#edf4ff;border-radius:5px;padding:6px 8px}.pdf-label{font-size:9px;color:#929caf;font-weight:700}.book-info h3{font:700 15px Manrope;color:var(--navy);margin:13px 0 7px;overflow-wrap:anywhere}.book-info p{font-size:11px;color:#7b8599;line-height:1.65;margin:0;min-height:36px}.book-actions{display:flex;gap:8px;margin-top:16px}.book-actions button,.book-actions a{flex:1;text-align:center;border-radius:7px;padding:10px 7px;font:700 10px "DM Sans";text-decoration:none;cursor:pointer}.read-btn{border:1px solid #dce5f2;background:#fff;color:var(--navy)}.download-btn{border:1px solid var(--blue);background:var(--blue);color:#fff}.empty-state{text-align:center;padding:55px 15px;color:#77839a}.empty-state>div{font-size:32px;color:var(--sky)}.empty-state h3{color:var(--navy);margin-bottom:5px}.empty-state p{font-size:12px}.library-foot{border-top:1px solid #edf0f5;margin-top:30px;padding-top:17px;display:flex;justify-content:space-between;color:#939caf;font-size:10px}.library-foot b{color:var(--blue)}
-.about-band{background:var(--navy);padding:44px max(calc((100% - 1140px)/2),5.5%);display:flex;align-items:center;gap:27px;color:#fff}.about-icon{flex:0 0 74px;width:74px;height:74px;border:1px solid #ffffff35;border-radius:20px;display:grid;place-items:center;font:800 20px Manrope;color:#b5d2ff}.eyebrow.light{color:#9fc4ff}.about-band h2{font-size:25px;color:#fff;margin:9px 0}.about-band p{font-size:11px;line-height:1.8;color:#b6c3d9;max-width:630px;margin:0}.about-link{margin-left:auto;white-space:nowrap;color:#fff;text-decoration:none;font-size:11px;font-weight:700;border-bottom:1px solid #75a9f0;padding:0 0 8px}.about-link span{color:#9fc4ff;margin-left:12px}
-.site-footer{background:#0b1732;color:#fff;padding:48px max(calc((100% - 1180px)/2),5.5%) 0}.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;padding-bottom:38px}.footer-brand p{font-size:11px;color:#94a2bc;line-height:1.9;margin-top:18px}.footer-links{display:flex;flex-direction:column;gap:13px}.footer-links strong{font-size:9px;letter-spacing:1.5px;color:#8ea4c7;margin-bottom:4px}.footer-links a{font-size:11px;color:#c3cde0;text-decoration:none}.footer-links a:hover{color:#fff}.footer-bottom{border-top:1px solid #ffffff19;padding:18px 0;display:flex;justify-content:space-between;gap:15px;color:#8291ad;font-size:9px}.footer-bottom span:last-child{letter-spacing:1px;color:#bdcce4;font-weight:700}.footer-bottom i{font-style:normal;color:#75a9f0;padding:0 5px}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MVS Digital Library — publications and study resources.">
+<title>MVS Digital Library | Publications</title>
 
-@media(max-width:800px){.site-header{padding:0 22px}.site-header nav{gap:17px}.hero{padding-top:60px;gap:20px}.hero-art{height:320px}.section-heading{align-items:flex-start;flex-direction:column}.library-tools{width:100%;align-items:flex-start;flex-direction:row;justify-content:space-between}.book-grid{grid-template-columns:repeat(2,1fr)}.about-band{padding:38px 25px}.about-link{display:none}}
-@media(max-width:600px){.announcement{font-size:8px;letter-spacing:1px}.site-header{height:70px}.brand-mark{width:42px;height:42px}.brand-copy strong{font-size:12px}.brand-copy small{font-size:7px}.menu-toggle{display:block}.site-header nav{display:none;position:absolute;top:69px;left:0;right:0;background:#fff;padding:18px 22px 22px;box-shadow:0 15px 25px #10244816;flex-direction:column;align-items:stretch;gap:18px}.site-header nav.open{display:flex}.site-header nav a{font-size:13px}.hero{grid-template-columns:1fr;padding:51px 22px 45px;gap:32px}.hero h1{font-size:46px;letter-spacing:-2.4px}.hero-content>p{font-size:13px}.hero-art{height:300px}.stats-strip{gap:17px;justify-content:space-around;padding:18px 12px}.stats-strip div{gap:6px;flex-direction:column;text-align:center}.stats-strip strong{font-size:17px}.stats-strip span{font-size:9px}.section-wrap{padding:62px 18px}.section-heading h2{font-size:32px}.library-tools{flex-direction:column}.search-box{width:100%}.filter-row{margin-top:24px}.book-grid{grid-template-columns:1fr;gap:14px}.cover{height:170px}.library-foot{flex-direction:column;gap:8px}.about-band{padding:32px 22px;gap:17px;align-items:flex-start}.about-icon{width:54px;height:54px;flex-basis:54px;border-radius:14px;font-size:15px}.about-band h2{font-size:20px}.about-band p{font-size:10px}.footer-main{grid-template-columns:1fr 1fr;gap:30px 18px}.footer-brand{grid-column:1/-1}.site-footer{padding:38px 22px 0}.footer-bottom{flex-direction:column;line-height:1.6}.modal{padding:25px 19px}.form-grid{grid-template-columns:1fr;gap:0}.dashboard-modal{max-height:calc(100vh - 20px)}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  </style>
+<style>
+:root{
+--navy:#101F42;
+--deep:#19366A;
+--blue:#2864B8;
+--sky:#75A9F0;
+--white:#fff;
+--ink:#17233d;
+--muted:#6e7890;
+--line:#e7ebf2;
+--pale:#f4f7fc;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:#fff;
+color:var(--ink);
+font-family:"DM Sans",sans-serif
+}
+
+.announcement{
+background:var(--navy);
+color:#dce7fa;
+text-align:center;
+font-size:10px;
+letter-spacing:1.65px;
+font-weight:700;
+padding:10px 16px;
+}
+.announcement span{color:var(--sky);padding:0 8px}
+
+.site-header{
+height:82px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 max(calc((100% - 1180px)/2),5.5%);
+background:#fff;
+border-bottom:1px solid #eef1f6;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+text-decoration:none;
+color:inherit;
+}
+
+.brand-mark-img{
+width:48px;
+height:48px;
+object-fit:contain;
+border-radius:10px;
+}
+
+.brand-copy{
+display:flex;
+flex-direction:column;
+gap:3px;
+}
+.brand-copy strong{font-size:15px;font-weight:800}
+.brand-copy small{
+font-size:9px;
+letter-spacing:1.15px;
+color:#78839a;
+font-weight:700;
+}
+
+.site-header nav{
+display:flex;
+align-items:center;
+gap:34px;
+}
+
+.site-header nav a{
+font-size:13px;
+color:#59647b;
+text-decoration:none;
+font-weight:600;
+}
+.site-header nav a:hover,
+.site-header nav a.active{color:var(--blue)}
+
+.menu-toggle{
+display:none;
+border:0;
+background:none;
+font-size:24px;
+color:var(--navy);
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+max-width:1180px;
+margin:auto;
+padding:84px 20px 75px;
+display:grid;
+grid-template-columns:1.05fr .95fr;
+align-items:center;
+gap:45px;
+min-height:535px;
+}
+
+.eyebrow{
+font-size:10px;
+letter-spacing:2px;
+color:var(--blue);
+font-weight:800;
+display:flex;
+align-items:center;
+gap:9px;
+}
+.eyebrow>span{
+width:7px;
+height:7px;
+border-radius:50%;
+background:var(--sky);
+box-shadow:0 0 0 4px #75a9f025;
+}
+
+.hero h1{
+font:800 clamp(42px,5vw,66px)/1.08 Manrope,sans-serif;
+letter-spacing:-3px;
+color:var(--navy);
+margin:23px 0 18px;
+}
+.hero h1 em{font-style:normal;color:var(--blue)}
+
+.hero-content>p{
+max-width:510px;
+color:#6d7890;
+font-size:15px;
+line-height:1.85;
+margin:0;
+}
+
+.hero-actions{
+display:flex;
+align-items:center;
+gap:14px;
+margin-top:29px;
+}
+
+.btn{
+border:0;
+border-radius:9px;
+padding:14px 19px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:18px;
+text-decoration:none;
+font:700 12px "DM Sans";
+cursor:pointer;
+transition:.2s;
+}
+
+.btn-primary{
+background:var(--blue);
+color:#fff;
+box-shadow:0 8px 20px #2864b82c;
+}
+.btn-primary:hover{
+background:var(--deep);
+transform:translateY(-2px);
+}
+.btn-quiet{
+background:#f0f4fa;
+color:var(--navy);
+}
+.btn-quiet:hover{background:#e4ebf6}
+
+.hero-note{
+margin-top:34px;
+font-size:11px;
+color:#7c879c;
+display:flex;
+align-items:center;
+gap:9px;
+}
+.note-icon{color:var(--blue);font-size:17px}
+
+/* HERO ART */
+
+.hero-art{
+height:365px;
+position:relative;
+display:grid;
+place-items:center;
+background:linear-gradient(140deg,#f4f7fd,#eaf1fc);
+border-radius:28px;
+overflow:hidden;
+}
+
+.art-glow{
+position:absolute;
+width:290px;
+height:290px;
+border-radius:50%;
+background:#75a9f03d;
+filter:blur(15px);
+}
+
+.orbit{
+position:absolute;
+border:1px solid #2864b82b;
+border-radius:50%;
+}
+.orbit-one{
+width:440px;
+height:200px;
+transform:rotate(-25deg);
+}
+.orbit-two{
+width:380px;
+height:280px;
+transform:rotate(45deg);
+}
+
+.book-stack{
+position:relative;
+width:210px;
+height:245px;
+filter:drop-shadow(0 25px 18px #142b5325);
+}
+
+.book{
+position:absolute;
+width:174px;
+height:220px;
+border-radius:5px 13px 13px 5px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+color:#fff;
+box-shadow:inset 7px 0 0 #ffffff16,inset 9px 0 0 #071b3c20;
+}
+
+.book-back{
+background:#19366a;
+transform:rotate(-13deg) translate(-18px,3px);
+font:800 27px Manrope;
+}
+.book-back small,.book-mid small{
+font-size:7px;
+letter-spacing:1.6px;
+margin-top:8px;
+}
+.book-mid{
+background:#2864b8;
+transform:rotate(9deg) translate(25px,0);
+font:800 24px Manrope;
+}
+.book-front{
+background:linear-gradient(145deg,#101f42,#234d8a);
+transform:rotate(-2deg);
+border:1px solid #ffffff30;
+}
+.book-symbol{
+font-size:23px;
+color:#9ec4ff;
+margin-bottom:13px;
+}
+.book-front strong{font:800 34px Manrope}
+.book-front small{
+font-size:7px;
+letter-spacing:1.3px;
+margin-top:10px;
+}
+.book-front b{
+position:absolute;
+bottom:17px;
+font-size:7px;
+letter-spacing:1.5px;
+color:#a9c8f7;
+}
+
+.floating-tag{
+position:absolute;
+background:#fff;
+border:1px solid #e6ebf4;
+border-radius:9px;
+padding:11px 14px;
+box-shadow:0 9px 25px #162e5412;
+color:#52617c;
+font-size:10px;
+font-weight:700;
+letter-spacing:.5px;
+}
+.tag-top{top:43px;right:25px}
+.tag-bottom{
+bottom:37px;
+left:25px;
+display:flex;
+align-items:center;
+gap:9px;
+}
+.tag-bottom span{
+background:#eaf1fc;
+color:var(--blue);
+padding:5px 7px;
+border-radius:5px;
+font-size:9px;
+}
+
+/* STATS */
+
+.stats-strip{
+border-top:1px solid #edf0f5;
+border-bottom:1px solid #edf0f5;
+display:flex;
+justify-content:center;
+gap:clamp(40px,10vw,145px);
+padding:24px 20px;
+}
+.stats-strip div{
+display:flex;
+align-items:center;
+gap:12px;
+}
+.stats-strip strong{
+font:800 20px Manrope;
+color:var(--blue);
+}
+.stats-strip span{
+font-size:11px;
+color:#778198;
+}
+
+/* LIBRARY */
+
+.section-wrap{
+max-width:1180px;
+margin:auto;
+padding:88px 20px 82px;
+}
+
+.section-heading{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:25px;
+}
+
+.section-heading h2,.about-band h2{
+font:800 clamp(30px,3.5vw,42px)/1.2 Manrope;
+color:var(--navy);
+letter-spacing:-1.5px;
+margin:12px 0 9px;
+}
+.section-heading h2 span{color:var(--blue)}
+.section-heading p{
+font-size:13px;
+color:#78839a;
+margin:0;
+}
+
+.library-tools{
+display:flex;
+flex-direction:column;
+align-items:flex-end;
+gap:10px;
+}
+
+.search-box{
+width:270px;
+height:42px;
+border:1px solid #e1e7f0;
+border-radius:8px;
+display:flex;
+align-items:center;
+padding:0 12px;
+gap:9px;
+}
+.search-box span{font-size:22px;color:#8190a9}
+.search-box input{
+border:0;
+outline:0;
+width:100%;
+font:12px "DM Sans";
+color:var(--ink);
+}
+
+.count-label{
+font-size:9px;
+letter-spacing:1.4px;
+color:#8b95a8;
+font-weight:800;
+}
+
+.filter-row{
+display:flex;
+gap:9px;
+margin:34px 0 22px;
+flex-wrap:wrap;
+}
+
+.filter-row span{
+font-size:10px;
+font-weight:700;
+padding:9px 13px;
+border-radius:6px;
+background:#f3f6fb;
+color:#78849a;
+cursor:pointer;
+}
+.filter-row .filter-active{
+background:var(--navy);
+color:#fff;
+}
+
+.book-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.book-card{
+border:1px solid #e7ebf2;
+border-radius:13px;
+overflow:hidden;
+background:#fff;
+transition:.25s;
+min-width:0;
+}
+.book-card:hover{
+transform:translateY(-4px);
+box-shadow:0 16px 35px #142b5310;
+border-color:#cbd9ee;
+}
+
+.cover{
+height:180px;
+background:linear-gradient(135deg,#101f42,#2864b8);
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+overflow:hidden;
+}
+
+.cover:before,.cover:after{
+content:"";
+position:absolute;
+border:1px solid #ffffff24;
+border-radius:50%;
+width:210px;
+height:210px;
+}
+.cover:after{
+width:155px;
+height:155px;
+}
+
+.cover-number{
+position:absolute;
+top:15px;
+left:16px;
+color:#ffffff9a;
+font-size:9px;
+letter-spacing:1.5px;
+font-weight:700;
+z-index:2;
+}
+
+.cover-inner{
+z-index:1;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.cover-inner .cover-symbol{
+font-size:22px;
+color:#a8caff;
+}
+
+.cover-inner strong{
+display:block;
+font:800 21px Manrope;
+margin:9px 0 7px;
+}
+
+.cover-inner small{
+font-size:8px;
+letter-spacing:1.4px;
+color:#c3d9fa;
+}
+
+.cover-2{background:linear-gradient(135deg,#19366a,#75a9f0)}
+.cover-3{background:linear-gradient(135deg,#14284e,#3977c8)}
+.cover-4{background:linear-gradient(135deg,#1b3c72,#2864b8)}
+.cover-5{background:linear-gradient(135deg,#101f42,#426ca9)}
+.cover-6{background:linear-gradient(135deg,#234b83,#75a9f0)}
+
+.book-info{padding:18px}
+.book-meta{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+}
+
+.category-pill{
+font-size:8px;
+letter-spacing:.6px;
+text-transform:uppercase;
+color:var(--blue);
+font-weight:800;
+background:#edf4ff;
+border-radius:5px;
+padding:6px 8px;
+}
+
+.pdf-label{
+font-size:9px;
+color:#929caf;
+font-weight:700;
+}
+
+.book-info h3{
+font:700 15px Manrope;
+color:var(--navy);
+margin:13px 0 7px;
+overflow-wrap:anywhere;
+}
+
+.book-info p{
+font-size:11px;
+color:#7b8599;
+line-height:1.65;
+margin:0;
+min-height:36px;
+}
+
+.book-actions{
+display:flex;
+gap:8px;
+margin-top:16px;
+}
+
+.book-actions button,.book-actions a{
+flex:1;
+text-align:center;
+border-radius:7px;
+padding:10px 7px;
+font:700 10px "DM Sans";
+text-decoration:none;
+cursor:pointer;
+}
+
+.read-btn{
+border:1px solid #dce5f2;
+background:#fff;
+color:var(--navy);
+}
+
+.download-btn{
+border:1px solid var(--blue);
+background:var(--blue);
+color:#fff;
+}
+
+.empty-state{
+text-align:center;
+padding:55px 15px;
+color:#77839a;
+}
+.empty-state>div{font-size:32px;color:var(--sky)}
+.empty-state h3{color:var(--navy);margin-bottom:5px}
+.empty-state p{font-size:12px}
+
+.library-foot{
+border-top:1px solid #edf0f5;
+margin-top:30px;
+padding-top:17px;
+display:flex;
+justify-content:space-between;
+color:#939caf;
+font-size:10px;
+}
+.library-foot b{color:var(--blue)}
+
+/* ABOUT */
+
+.about-band{
+background:var(--navy);
+padding:44px max(calc((100% - 1140px)/2),5.5%);
+display:flex;
+align-items:center;
+gap:27px;
+color:#fff;
+}
+
+.about-icon{
+flex:0 0 74px;
+width:74px;
+height:74px;
+border:1px solid #ffffff35;
+border-radius:20px;
+display:grid;
+place-items:center;
+overflow:hidden;
+}
+
+.about-icon img{
+width:80%;
+height:80%;
+object-fit:contain;
+}
+
+.eyebrow.light{color:#9fc4ff}
+
+.about-band h2{
+font-size:25px;
+color:#fff;
+margin:9px 0;
+}
+
+.about-band p{
+font-size:11px;
+line-height:1.8;
+color:#b6c3d9;
+max-width:630px;
+margin:0;
+}
+
+.about-link{
+margin-left:auto;
+white-space:nowrap;
+color:#fff;
+text-decoration:none;
+font-size:11px;
+font-weight:700;
+border-bottom:1px solid #75a9f0;
+padding:0 0 8px;
+}
+.about-link span{color:#9fc4ff;margin-left:12px}
+
+/* FOOTER */
+
+.site-footer{
+background:#0b1732;
+color:#fff;
+padding:48px max(calc((100% - 1180px)/2),5.5%) 0;
+}
+
+.footer-main{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:50px;
+padding-bottom:38px;
+}
+
+.footer-brand p{
+font-size:11px;
+color:#94a2bc;
+line-height:1.9;
+margin-top:18px;
+}
+
+.footer-links{
+display:flex;
+flex-direction:column;
+gap:13px;
+}
+
+.footer-links strong{
+font-size:9px;
+letter-spacing:1.5px;
+color:#8ea4c7;
+margin-bottom:4px;
+}
+
+.footer-links a{
+font-size:11px;
+color:#c3cde0;
+text-decoration:none;
+}
+.footer-links a:hover{color:#fff}
+
+.footer-bottom{
+border-top:1px solid #ffffff19;
+padding:18px 0;
+display:flex;
+justify-content:space-between;
+gap:15px;
+color:#8291ad;
+font-size:9px;
+}
+
+.footer-bottom span:last-child{
+letter-spacing:1px;
+color:#bdcce4;
+font-weight:700;
+}
+
+.footer-bottom i{
+font-style:normal;
+color:#75a9f0;
+padding:0 5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+.site-header{padding:0 22px}
+.site-header nav{gap:17px}
+.hero{padding-top:60px;gap:20px}
+.hero-art{height:320px}
+
+.section-heading{
+align-items:flex-start;
+flex-direction:column;
+}
+
+.library-tools{
+width:100%;
+align-items:flex-start;
+flex-direction:row;
+justify-content:space-between;
+}
+
+.book-grid{grid-template-columns:repeat(2,1fr)}
+.about-band{padding:38px 25px}
+.about-link{display:none}
+}
+
+@media(max-width:600px){
+
+.announcement{
+font-size:8px;
+letter-spacing:1px;
+}
+
+.site-header{height:70px}
+.brand-mark-img{width:42px;height:42px}
+.brand-copy strong{font-size:12px}
+.brand-copy small{font-size:7px}
+
+.menu-toggle{display:block}
+
+.site-header nav{
+display:none;
+position:absolute;
+top:69px;
+left:0;
+right:0;
+background:#fff;
+padding:18px 22px 22px;
+box-shadow:0 15px 25px #10244816;
+flex-direction:column;
+align-items:stretch;
+gap:18px;
+}
+
+.site-header nav.open{display:flex}
+.site-header nav a{font-size:13px}
+
+.hero{
+grid-template-columns:1fr;
+padding:51px 22px 45px;
+gap:32px;
+}
+
+.hero h1{
+font-size:46px;
+letter-spacing:-2.4px;
+}
+
+.hero-content>p{font-size:13px}
+.hero-art{height:300px}
+
+.stats-strip{
+gap:17px;
+justify-content:space-around;
+padding:18px 12px;
+}
+
+.stats-strip div{
+gap:6px;
+flex-direction:column;
+text-align:center;
+}
+
+.stats-strip strong{font-size:17px}
+.stats-strip span{font-size:9px}
+
+.section-wrap{padding:62px 18px}
+.section-heading h2{font-size:32px}
+
+.library-tools{flex-direction:column}
+.search-box{width:100%}
+
+.filter-row{margin-top:24px}
+.book-grid{grid-template-columns:1fr;gap:14px}
+.cover{height:170px}
+
+.library-foot{
+flex-direction:column;
+gap:8px;
+}
+
+.about-band{
+padding:32px 22px;
+gap:17px;
+align-items:flex-start;
+}
+
+.about-icon{
+width:54px;
+height:54px;
+flex-basis:54px;
+border-radius:14px;
+}
+
+.about-band h2{font-size:20px}
+.about-band p{font-size:10px}
+
+.footer-main{
+grid-template-columns:1fr 1fr;
+gap:30px 18px;
+}
+
+.footer-brand{grid-column:1/-1}
+.site-footer{padding:38px 22px 0}
+
+.footer-bottom{
+flex-direction:column;
+line-height:1.6;
+}
+}
+</style>
 </head>
+
 <body>
-  <div class="announcement">MULNIVASI VIDYARTHI SANGH <span>•</span> EDUCATION. ORGANISATION. AGITATION.</div>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="MVS home">
-      <div class="mvs_logo.png">MVS</div>
-      <div class="mvs_logo.png"><strong>मूलनिवासी विद्यार्थी संघ</strong><small>MULNIVASI VIDYARTHI SANGH</small></div>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    <nav id="mainNav">
-      <a class="active" href="#home">Home</a>
-      <a href="#library">Digital Library</a>
-      <a href="#about">About MVS</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="eyebrow"><span></span> MVS KNOWLEDGE & PUBLICATIONS</div>
-        <h1>Knowledge is the<br><em>foundation</em> of change.</h1>
-        <p>Explore books, publications and learning resources published by Mulnivasi Vidyarthi Sangh. Read, learn and share knowledge.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#library">Explore Library <span>↗</span></a>
-          <a class="btn btn-quiet" href="#about">Discover MVS</a>
-        </div>
-        <div class="hero-note"><span class="note-icon">✦</span> A growing collection of knowledge for every member.</div>
-      </div>
-      <div class="hero-art" aria-label="Digital library illustration">
-        <div class="art-glow"></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="book-stack">
-          <div class="book book-back"><span>MVS</span><small>KNOWLEDGE SERIES</small></div>
-          <div class="book book-mid"><span>READ</span><small>LEARN • ORGANISE</small></div>
-          <div class="book book-front"><div class="book-symbol">✦</div><strong>ज्ञान</strong><small>THE POWER OF KNOWLEDGE</small><b>MVS PUBLICATIONS</b></div>
-        </div>
-        <div class="floating-tag tag-top">✦ &nbsp; LEARN EVERY DAY</div>
-        <div class="floating-tag tag-bottom"><span>PDF</span> Digital Publications</div>
-      </div>
-    </section>
+<div class="announcement">
+MULNIVASI VIDYARTHI SANGH
+<span>•</span>
+EDUCATION. ORGANISATION. AGITATION.
+</div>
 
-    <section class="stats-strip">
-      <div><strong>01</strong><span>One digital destination</span></div>
-      <div><strong>PDF</strong><span>Easy access to publications</span></div>
-      <div><strong>24/7</strong><span>Learn at your own pace</span></div>
-    </section>
+<header class="site-header">
 
-    <section class="library-section section-wrap" id="library">
-      <div class="section-heading">
-        <div><div class="eyebrow">EXPLORE & LEARN</div><h2>MVS Digital Library<span>.</span></h2><p>Browse publications and access learning material in one place.</p></div>
-        <div class="library-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search publications..."></label><span class="count-label" id="bookCount">06 COLLECTION SLOTS</span></div>
-      </div>
-      <div class="filter-row"><span class="filter-active">All Publications</span><span>Books & Reports</span><span>Study Resources</span><span>Documents</span></div>
-      <div class="book-grid" id="bookGrid"></div>
-      <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No publications found</h3><p>Try another title or keyword.</p></div>
-      <div class="library-foot"><span>Showing the MVS publication collection</span><span>New publications will be added here <b>↗</b></span></div>
-    </section>
+<a class="brand" href="#" aria-label="MVS home">
+<img src="mvs_logo.png" alt="MVS Logo" class="brand-mark-img">
 
-    <section class="about-band" id="about">
-      <div class="about-icon">MVS</div>
-      <div><div class="eyebrow light">ABOUT THE PLATFORM</div><h2>Read. Understand. Move forward.</h2><p>This digital library is a knowledge-sharing space for MVS members and readers. Access publications and educational resources from one organised platform.</p></div>
-      <a href="#library" class="about-link">Explore publications <span>↗</span></a>
-    </section>
-  </main>
+<div class="brand-copy">
+<strong>मूलनिवासी विद्यार्थी संघ</strong>
+<small>MULNIVASI VIDYARTHI SANGH</small>
+</div>
+</a>
 
-  <footer class="site-footer">
-    <div class="footer-main">
-      <div class="footer-brand"><div class="brand"><div class="brand-mark">MVS</div><div class="brand-copy"><strong>मूलनिवासी विद्यार्थी संघ</strong><small>MULNIVASI VIDYARTHI SANGH</small></div></div><p>Education. Organisation. Agitation.<br>A platform for knowledge, awareness and empowerment.</p></div>
-      <div class="footer-links"><strong>QUICK LINKS</strong><a href="#home">Home</a><a href="#library">Digital Library</a><a href="#about">About MVS</a></div>
-      <div class="footer-links"><strong>CONNECT WITH MVS</strong><a href="https://www.instagram.com/mvsofficial.in/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook ↗</a><a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube ↗</a></div>
-    </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> Mulnivasi Vidyarthi Sangh. All rights reserved.</span><span>JAI BHEEM <i>•</i> JAI MULNIVASI <i>•</i> JAI SAMVIDHAN</span></div>
-  </footer>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 
-  <script>
-/*
-  MVS DIGITAL LIBRARY — PUBLIC FRONTEND
-  ------------------------------------------------------------
-  Connect this page to your backend by setting API_URL below.
+<nav id="mainNav">
+<a class="active" href="#home">Home</a>
+<a href="#library">Digital Library</a>
+<a href="#about">About MVS</a>
+</nav>
 
-  Expected API response (JSON):
-  [
-    {
-      "id": 1,
-      "title": "Publication title",
-      "description": "Short description",
-      "category": "Books & Reports",
-      "pdf_url": "https://your-domain.com/storage/book.pdf",
-      "cover_url": "https://your-domain.com/storage/book-cover.jpg",
-      "file_size": "2.4 MB"
-    }
-  ]
+</header>
 
-  Your backend/admin panel uploads and stores the PDF.
-  This page only fetches and displays the published records.
+<main>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="eyebrow">
+<span></span>
+MVS KNOWLEDGE & PUBLICATIONS
+</div>
+
+<h1>
+Knowledge is the
+<br>
+<em>foundation</em> of change.
+</h1>
+
+<p>
+Explore books, publications and learning resources published by Mulnivasi Vidyarthi Sangh. Read, learn and share knowledge.
+</p>
+
+<div class="hero-actions">
+<a class="btn btn-primary" href="#library">
+Explore Library <span>↗</span>
+</a>
+
+<a class="btn btn-quiet" href="#about">
+Discover MVS
+</a>
+</div>
+
+<div class="hero-note">
+<span class="note-icon">✦</span>
+A growing collection of knowledge for every member.
+</div>
+
+</div>
+
+<div class="hero-art" aria-label="Digital library illustration">
+
+<div class="art-glow"></div>
+<div class="orbit orbit-one"></div>
+<div class="orbit orbit-two"></div>
+
+<div class="book-stack">
+
+<div class="book book-back">
+<span>MVS</span>
+<small>KNOWLEDGE SERIES</small>
+</div>
+
+<div class="book book-mid">
+<span>READ</span>
+<small>LEARN • ORGANISE</small>
+</div>
+
+<div class="book book-front">
+<div class="book-symbol">✦</div>
+<strong>ज्ञान</strong>
+<small>THE POWER OF KNOWLEDGE</small>
+<b>MVS PUBLICATIONS</b>
+</div>
+
+</div>
+
+<div class="floating-tag tag-top">
+✦ &nbsp; LEARN EVERY DAY
+</div>
+
+<div class="floating-tag tag-bottom">
+<span>PDF</span>
+Digital Publications
+</div>
+
+</div>
+
+</section>
+
+<section class="stats-strip">
+
+<div>
+<strong>03</strong>
+<span>Publications available</span>
+</div>
+
+<div>
+<strong>PDF</strong>
+<span>Easy access to publications</span>
+</div>
+
+<div>
+<strong>24/7</strong>
+<span>Learn at your own pace</span>
+</div>
+
+</section>
+
+<section class="library-section section-wrap" id="library">
+
+<div class="section-heading">
+
+<div>
+<div class="eyebrow">EXPLORE & LEARN</div>
+
+<h2>
+MVS Digital Library<span>.</span>
+</h2>
+
+<p>
+Browse publications and access learning material in one place.
+</p>
+</div>
+
+<div class="library-tools">
+
+<label class="search-box">
+<span>⌕</span>
+<input id="searchInput" type="search" placeholder="Search publications...">
+</label>
+
+<span class="count-label" id="bookCount">03 PUBLICATIONS</span>
+
+</div>
+
+</div>
+
+<div class="filter-row">
+
+<span class="filter-active" data-category="All Publications">All Publications</span>
+
+<span data-category="Books & Reports">Books & Reports</span>
+
+<span data-category="Study Resources">Study Resources</span>
+
+<span data-category="Documents">Documents</span>
+
+</div>
+
+<div class="book-grid" id="bookGrid"></div>
+
+<div class="empty-state" id="emptyState" hidden>
+<div>⌕</div>
+<h3>No publications found</h3>
+<p>Try another title or keyword.</p>
+</div>
+
+<div class="library-foot">
+<span>Showing the MVS publication collection</span>
+<span>New publications will be added here <b>↗</b></span>
+</div>
+
+</section>
+
+<section class="about-band" id="about">
+
+<div class="about-icon">
+<img src="mvs_logo.png" alt="MVS Logo">
+</div>
+
+<div>
+
+<div class="eyebrow light">ABOUT THE PLATFORM</div>
+
+<h2>Read. Understand. Move forward.</h2>
+
+<p>
+This digital library is a knowledge-sharing space for MVS members and readers. Access publications and educational resources from one organised platform.
+</p>
+
+</div>
+
+<a href="#library" class="about-link">
+Explore publications <span>↗</span>
+</a>
+
+</section>
+
+</main>
+
+<footer class="site-footer">
+
+<div class="footer-main">
+
+<div class="footer-brand">
+
+<div class="brand">
+
+<img src="mvs_logo.png" alt="MVS Logo" class="brand-mark-img">
+
+<div class="brand-copy">
+<strong>मूलनिवासी विद्यार्थी संघ</strong>
+<small>MULNIVASI VIDYARTHI SANGH</small>
+</div>
+
+</div>
+
+<p>
+Education. Organisation. Agitation.
+<br>
+A platform for knowledge, awareness and empowerment.
+</p>
+
+</div>
+
+<div class="footer-links">
+
+<strong>QUICK LINKS</strong>
+
+<a href="#home">Home</a>
+<a href="#library">Digital Library</a>
+<a href="#about">About MVS</a>
+
+</div>
+
+<div class="footer-links">
+
+<strong>CONNECT WITH MVS</strong>
+
+<a href="https://www.instagram.com/mvsofficial.in/" target="_blank" rel="noreferrer">Instagram ↗</a>
+
+<a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook ↗</a>
+
+<a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube ↗</a>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© <span id="year"></span> Mulnivasi Vidyarthi Sangh. All rights reserved.
+</span>
+
+<span>
+JAI BHEEM <i>•</i> JAI MULNIVASI <i>•</i> JAI SAMVIDHAN
+</span>
+
+</div>
+
+</footer>
+
+<script>
+
+/* MVS DIGITAL LIBRARY
+   PUBLIC FRONTEND
+   STATIC PDF PUBLICATIONS
 */
-const API_URL = "YOUR_BACKEND_PUBLIC_API_URL";
+
+const publications = [
+
+{
+id:1,
+title:"MVS English Introduction",
+description:"Official introduction of Mulnivasi Vidyarthi Sangh in English.",
+category:"Documents",
+pdfUrl:"english_introduction_mvs.pdf",
+fileSize:"PDF"
+},
+
+{
+id:2,
+title:"MVS Hindi Introduction",
+description:"मूलनिवासी विद्यार्थी संघ का आधिकारिक परिचय।",
+category:"Documents",
+pdfUrl:"Hindi%20Introduction%20MVS.pdf",
+fileSize:"PDF"
+},
+
+{
+id:3,
+title:"Mulnivasi Times",
+description:"Mulnivasi Times publication by MVS.",
+category:"Books & Reports",
+pdfUrl:"Mulnivasi%20Publication_compressed.pdf",
+fileSize:"PDF"
+}
+
+];
 
 const $ = (id) => document.getElementById(id);
+
 const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
 }[c]));
 
-let allPublications = [];
 let activeCategory = "All Publications";
 
-function showLibraryMessage(title, message) {
-  $("bookGrid").innerHTML = "";
-  $("bookGrid").hidden = true;
-  $("emptyState").hidden = false;
-  $("emptyState").innerHTML = `<div>⌕</div><h3>${escapeHTML(title)}</h3><p>${escapeHTML(message)}</p>`;
-}
+function renderPublications(){
 
-function normalizePublication(item) {
-  return {
-    id: item.id ?? item.slug ?? item.title,
-    title: item.title || "Untitled publication",
-    description: item.description || "MVS publication. Open the PDF to read or download this resource.",
-    category: item.category || "Books & Reports",
-    pdfUrl: item.pdf_url || item.pdfUrl || item.file_url || item.url || "",
-    coverUrl: item.cover_url || item.coverUrl || item.thumbnail_url || "",
-    fileSize: item.file_size || item.fileSize || "PDF"
-  };
-}
+const query = $("searchInput").value.trim().toLowerCase();
 
-function renderPublications() {
-  const query = $("searchInput").value.trim().toLowerCase();
-  const filtered = allPublications.filter(book => {
-    const matchesQuery = `${book.title} ${book.description} ${book.category}`.toLowerCase().includes(query);
-    const matchesCategory = activeCategory === "All Publications" || book.category.toLowerCase() === activeCategory.toLowerCase();
-    return matchesQuery && matchesCategory;
-  });
+const filtered = publications.filter(book => {
 
-  $("bookCount").textContent = `${String(allPublications.length).padStart(2, "0")} PUBLICATIONS`;
-  $("bookGrid").innerHTML = filtered.map((book, index) => {
-    const safePdf = escapeHTML(book.pdfUrl);
-    const cover = book.coverUrl
-      ? `<img src="${escapeHTML(book.coverUrl)}" alt="${escapeHTML(book.title)} cover" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">`
-      : `<div class="cover-inner"><div class="cover-symbol">✦</div><strong>${escapeHTML(book.title.length > 28 ? book.title.slice(0, 27) + "…" : book.title)}</strong><small>MULNIVASI VIDYARTHI SANGH</small></div>`;
-    const actions = book.pdfUrl
-      ? `<div class="book-actions"><a class="read-btn" href="${safePdf}" target="_blank" rel="noopener noreferrer">Read PDF ↗</a><a class="download-btn" href="${safePdf}" download>Download ↓</a></div>`
-      : `<div class="book-actions"><span class="read-btn" style="opacity:.65;cursor:not-allowed">PDF not available</span></div>`;
-    return `
-      <article class="book-card">
-        <div class="cover cover-${(index % 6) + 1}">
-          <span class="cover-number">MVS PUBLICATION / ${String(index + 1).padStart(2, "0")}</span>
-          ${cover}
-        </div>
-        <div class="book-info">
-          <div class="book-meta"><span class="category-pill">${escapeHTML(book.category)}</span><span class="pdf-label">${escapeHTML(book.fileSize)}</span></div>
-          <h3>${escapeHTML(book.title)}</h3>
-          <p>${escapeHTML(book.description)}</p>
-          ${actions}
-        </div>
-      </article>`;
-  }).join("");
+const matchesQuery =
+`${book.title} ${book.description} ${book.category}`
+.toLowerCase()
+.includes(query);
 
-  $("bookGrid").hidden = filtered.length === 0;
-  $("emptyState").hidden = filtered.length !== 0;
-  if (!filtered.length) {
-    $("emptyState").innerHTML = `<div>⌕</div><h3>No publications found</h3><p>Try another title or category.</p>`;
-  }
-}
+const matchesCategory =
+activeCategory === "All Publications" ||
+book.category.toLowerCase() === activeCategory.toLowerCase();
 
-async function loadPublications() {
-  if (!API_URL || API_URL === "YOUR_BACKEND_PUBLIC_API_URL") {
-    showLibraryMessage(
-      "Backend connection required",
-      "Add your backend's public publications API URL in the API_URL setting inside this HTML file. Once connected, uploaded MVS PDFs will appear here."
-    );
-    $("bookCount").textContent = "AWAITING CONNECTION";
-    return;
-  }
+return matchesQuery && matchesCategory;
 
-  showLibraryMessage("Loading publications…", "Fetching the latest MVS publications.");
-  try {
-    const response = await fetch(API_URL, {
-      method: "GET",
-      headers: { "Accept": "application/json" }
-    });
-    if (!response.ok) throw new Error(`Server returned ${response.status}`);
-    const data = await response.json();
-    const records = Array.isArray(data) ? data : (data.publications || data.data || data.results || []);
-    allPublications = records.map(normalizePublication);
-    if (!allPublications.length) {
-      showLibraryMessage("No publications available yet", "MVS publications will appear here after they are uploaded and published from the backend.");
-      $("bookCount").textContent = "00 PUBLICATIONS";
-      return;
-    }
-    renderPublications();
-  } catch (error) {
-    console.error("MVS library API error:", error);
-    showLibraryMessage(
-      "Unable to load publications",
-      "Please check the API URL, backend availability, JSON response format and CORS settings."
-    );
-    $("bookCount").textContent = "CONNECTION ERROR";
-  }
-}
-
-$("searchInput").addEventListener("input", renderPublications);
-
-document.querySelectorAll(".filter-row span").forEach(chip => {
-  chip.style.cursor = "pointer";
-  chip.addEventListener("click", () => {
-    document.querySelectorAll(".filter-row span").forEach(item => item.classList.remove("filter-active"));
-    chip.classList.add("filter-active");
-    activeCategory = chip.textContent.trim();
-    renderPublications();
-  });
 });
 
-$("menuToggle").addEventListener("click", () => $("mainNav").classList.toggle("open"));
-document.querySelectorAll("#mainNav a").forEach(link => link.addEventListener("click", () => $("mainNav").classList.remove("open")));
+$("bookCount").textContent =
+`${String(filtered.length).padStart(2,"0")} PUBLICATIONS`;
+
+$("bookGrid").innerHTML = filtered.map((book,index)=>{
+
+const cover = `
+<div class="cover-inner">
+
+<div class="cover-symbol">✦</div>
+
+<strong>
+${escapeHTML(book.title)}
+</strong>
+
+<small>MULNIVASI VIDYARTHI SANGH</small>
+
+</div>
+`;
+
+const safePdf = escapeHTML(book.pdfUrl);
+
+return `
+
+<article class="book-card">
+
+<div class="cover cover-${(index % 6)+1}">
+
+<span class="cover-number">
+MVS PUBLICATION / ${String(index+1).padStart(2,"0")}
+</span>
+
+${cover}
+
+</div>
+
+<div class="book-info">
+
+<div class="book-meta">
+
+<span class="category-pill">
+${escapeHTML(book.category)}
+</span>
+
+<span class="pdf-label">
+${escapeHTML(book.fileSize)}
+</span>
+
+</div>
+
+<h3>
+${escapeHTML(book.title)}
+</h3>
+
+<p>
+${escapeHTML(book.description)}
+</p>
+
+<div class="book-actions">
+
+<a
+class="read-btn"
+href="${safePdf}"
+target="_blank"
+rel="noopener noreferrer"
+>
+Read PDF ↗
+</a>
+
+<a
+class="download-btn"
+href="${safePdf}"
+download
+>
+Download ↓
+</a>
+
+</div>
+
+</div>
+
+</article>
+
+`;
+
+}).join("");
+
+$("bookGrid").hidden = filtered.length === 0;
+
+$("emptyState").hidden = filtered.length !== 0;
+
+}
+
+$("searchInput").addEventListener("input",renderPublications);
+
+document.querySelectorAll(".filter-row span").forEach(chip=>{
+
+chip.addEventListener("click",()=>{
+
+document.querySelectorAll(".filter-row span")
+.forEach(item=>item.classList.remove("filter-active"));
+
+chip.classList.add("filter-active");
+
+activeCategory = chip.dataset.category;
+
+renderPublications();
+
+});
+
+});
+
+$("menuToggle").addEventListener("click",()=>{
+
+$("mainNav").classList.toggle("open");
+
+});
+
+document.querySelectorAll("#mainNav a").forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+$("mainNav").classList.remove("open");
+
+});
+
+});
+
 $("year").textContent = new Date().getFullYear();
 
-loadPublications();
+renderPublications();
+
 </script>
+
 </body>
 </html>
