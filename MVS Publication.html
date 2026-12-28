@@ -4,1326 +4,1025 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MVS Digital Library — publications and study resources.">
-<title>MVS Digital Library | Publications</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>MVS Digital Library</title>
 
 <style>
-:root{
---navy:#101F42;
---deep:#19366A;
---blue:#2864B8;
---sky:#75A9F0;
---white:#fff;
---ink:#17233d;
---muted:#6e7890;
---line:#e7ebf2;
---pale:#f4f7fc;
+:root {
+    --navy: #14284b;
+    --navy-dark: #0b1932;
+    --blue: #2455a4;
+    --light-blue: #eaf1fb;
+    --white: #ffffff;
+    --text: #1c2b42;
+    --muted: #718096;
+    --border: #e3e9f2;
+    --shadow: 0 8px 28px rgba(20,40,75,0.09);
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;
-background:#fff;
-color:var(--ink);
-font-family:"DM Sans",sans-serif
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.announcement{
-background:var(--navy);
-color:#dce7fa;
-text-align:center;
-font-size:10px;
-letter-spacing:1.65px;
-font-weight:700;
-padding:10px 16px;
-}
-.announcement span{color:var(--sky);padding:0 8px}
-
-.site-header{
-height:82px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 max(calc((100% - 1180px)/2),5.5%);
-background:#fff;
-border-bottom:1px solid #eef1f6;
-position:sticky;
-top:0;
-z-index:10;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f6f8fc;
+    color: var(--text);
+    line-height: 1.6;
 }
 
-.brand{
-display:flex;
-align-items:center;
-gap:12px;
-text-decoration:none;
-color:inherit;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-.brand-mark-img{
-width:48px;
-height:48px;
-object-fit:contain;
-border-radius:10px;
+.container {
+    width: min(1160px, 92%);
+    margin: auto;
 }
 
-.brand-copy{
-display:flex;
-flex-direction:column;
-gap:3px;
-}
-.brand-copy strong{font-size:15px;font-weight:800}
-.brand-copy small{
-font-size:9px;
-letter-spacing:1.15px;
-color:#78839a;
-font-weight:700;
+/* HEADER */
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.site-header nav{
-display:flex;
-align-items:center;
-gap:34px;
+.navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-.site-header nav a{
-font-size:13px;
-color:#59647b;
-text-decoration:none;
-font-weight:600;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
-.site-header nav a:hover,
-.site-header nav a.active{color:var(--blue)}
 
-.menu-toggle{
-display:none;
-border:0;
-background:none;
-font-size:24px;
-color:var(--navy);
-cursor:pointer;
+.brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.brand-name {
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.brand-name small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #42516a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: var(--light-blue);
+    color: var(--navy);
+    font-size: 24px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
 /* HERO */
 
-.hero{
-max-width:1180px;
-margin:auto;
-padding:84px 20px 75px;
-display:grid;
-grid-template-columns:1.05fr .95fr;
-align-items:center;
-gap:45px;
-min-height:535px;
+.hero {
+    background: linear-gradient(120deg, #102344, #2455a4);
+    color: white;
+    padding: 78px 0 85px;
+    position: relative;
+    overflow: hidden;
 }
 
-.eyebrow{
-font-size:10px;
-letter-spacing:2px;
-color:var(--blue);
-font-weight:800;
-display:flex;
-align-items:center;
-gap:9px;
-}
-.eyebrow>span{
-width:7px;
-height:7px;
-border-radius:50%;
-background:var(--sky);
-box-shadow:0 0 0 4px #75a9f025;
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    right: -90px;
+    top: -120px;
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,0.025),
+        0 0 0 75px rgba(255,255,255,0.025);
 }
 
-.hero h1{
-font:800 clamp(42px,5vw,66px)/1.08 Manrope,sans-serif;
-letter-spacing:-3px;
-color:var(--navy);
-margin:23px 0 18px;
-}
-.hero h1 em{font-style:normal;color:var(--blue)}
-
-.hero-content>p{
-max-width:510px;
-color:#6d7890;
-font-size:15px;
-line-height:1.85;
-margin:0;
+.hero-content {
+    max-width: 720px;
+    position: relative;
+    z-index: 1;
 }
 
-.hero-actions{
-display:flex;
-align-items:center;
-gap:14px;
-margin-top:29px;
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.13);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
 }
 
-.btn{
-border:0;
-border-radius:9px;
-padding:14px 19px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:18px;
-text-decoration:none;
-font:700 12px "DM Sans";
-cursor:pointer;
-transition:.2s;
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.13;
+    margin-bottom: 18px;
 }
 
-.btn-primary{
-background:var(--blue);
-color:#fff;
-box-shadow:0 8px 20px #2864b82c;
-}
-.btn-primary:hover{
-background:var(--deep);
-transform:translateY(-2px);
-}
-.btn-quiet{
-background:#f0f4fa;
-color:var(--navy);
-}
-.btn-quiet:hover{background:#e4ebf6}
-
-.hero-note{
-margin-top:34px;
-font-size:11px;
-color:#7c879c;
-display:flex;
-align-items:center;
-gap:9px;
-}
-.note-icon{color:var(--blue);font-size:17px}
-
-/* HERO ART */
-
-.hero-art{
-height:365px;
-position:relative;
-display:grid;
-place-items:center;
-background:linear-gradient(140deg,#f4f7fd,#eaf1fc);
-border-radius:28px;
-overflow:hidden;
+.hero p {
+    color: #dce8fa;
+    font-size: 16px;
+    max-width: 610px;
+    margin-bottom: 28px;
 }
 
-.art-glow{
-position:absolute;
-width:290px;
-height:290px;
-border-radius:50%;
-background:#75a9f03d;
-filter:blur(15px);
+.hero-button {
+    display: inline-block;
+    background: white;
+    color: var(--navy);
+    padding: 12px 23px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
 }
 
-.orbit{
-position:absolute;
-border:1px solid #2864b82b;
-border-radius:50%;
-}
-.orbit-one{
-width:440px;
-height:200px;
-transform:rotate(-25deg);
-}
-.orbit-two{
-width:380px;
-height:280px;
-transform:rotate(45deg);
+.hero-button:hover {
+    background: #eaf1fb;
+    transform: translateY(-2px);
 }
 
-.book-stack{
-position:relative;
-width:210px;
-height:245px;
-filter:drop-shadow(0 25px 18px #142b5325);
+/* ABOUT */
+
+.about {
+    padding: 55px 0;
 }
 
-.book{
-position:absolute;
-width:174px;
-height:220px;
-border-radius:5px 13px 13px 5px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-color:#fff;
-box-shadow:inset 7px 0 0 #ffffff16,inset 9px 0 0 #071b3c20;
+.about-box {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
 }
 
-.book-back{
-background:#19366a;
-transform:rotate(-13deg) translate(-18px,3px);
-font:800 27px Manrope;
-}
-.book-back small,.book-mid small{
-font-size:7px;
-letter-spacing:1.6px;
-margin-top:8px;
-}
-.book-mid{
-background:#2864b8;
-transform:rotate(9deg) translate(25px,0);
-font:800 24px Manrope;
-}
-.book-front{
-background:linear-gradient(145deg,#101f42,#234d8a);
-transform:rotate(-2deg);
-border:1px solid #ffffff30;
-}
-.book-symbol{
-font-size:23px;
-color:#9ec4ff;
-margin-bottom:13px;
-}
-.book-front strong{font:800 34px Manrope}
-.book-front small{
-font-size:7px;
-letter-spacing:1.3px;
-margin-top:10px;
-}
-.book-front b{
-position:absolute;
-bottom:17px;
-font-size:7px;
-letter-spacing:1.5px;
-color:#a9c8f7;
+.about-logo {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
-.floating-tag{
-position:absolute;
-background:#fff;
-border:1px solid #e6ebf4;
-border-radius:9px;
-padding:11px 14px;
-box-shadow:0 9px 25px #162e5412;
-color:#52617c;
-font-size:10px;
-font-weight:700;
-letter-spacing:.5px;
-}
-.tag-top{top:43px;right:25px}
-.tag-bottom{
-bottom:37px;
-left:25px;
-display:flex;
-align-items:center;
-gap:9px;
-}
-.tag-bottom span{
-background:#eaf1fc;
-color:var(--blue);
-padding:5px 7px;
-border-radius:5px;
-font-size:9px;
+.about h2 {
+    font-size: 23px;
+    color: var(--navy);
+    margin-bottom: 8px;
 }
 
-/* STATS */
-
-.stats-strip{
-border-top:1px solid #edf0f5;
-border-bottom:1px solid #edf0f5;
-display:flex;
-justify-content:center;
-gap:clamp(40px,10vw,145px);
-padding:24px 20px;
-}
-.stats-strip div{
-display:flex;
-align-items:center;
-gap:12px;
-}
-.stats-strip strong{
-font:800 20px Manrope;
-color:var(--blue);
-}
-.stats-strip span{
-font-size:11px;
-color:#778198;
+.about p {
+    color: #65748b;
+    font-size: 14px;
 }
 
 /* LIBRARY */
 
-.section-wrap{
-max-width:1180px;
-margin:auto;
-padding:88px 20px 82px;
+.library {
+    padding: 20px 0 80px;
 }
 
-.section-heading{
-display:flex;
-justify-content:space-between;
-align-items:end;
-gap:25px;
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-.section-heading h2,.about-band h2{
-font:800 clamp(30px,3.5vw,42px)/1.2 Manrope;
-color:var(--navy);
-letter-spacing:-1.5px;
-margin:12px 0 9px;
-}
-.section-heading h2 span{color:var(--blue)}
-.section-heading p{
-font-size:13px;
-color:#78839a;
-margin:0;
+.section-heading span {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 800;
 }
 
-.library-tools{
-display:flex;
-flex-direction:column;
-align-items:flex-end;
-gap:10px;
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 34px;
+    margin: 7px 0;
 }
 
-.search-box{
-width:270px;
-height:42px;
-border:1px solid #e1e7f0;
-border-radius:8px;
-display:flex;
-align-items:center;
-padding:0 12px;
-gap:9px;
-}
-.search-box span{font-size:22px;color:#8190a9}
-.search-box input{
-border:0;
-outline:0;
-width:100%;
-font:12px "DM Sans";
-color:var(--ink);
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
-.count-label{
-font-size:9px;
-letter-spacing:1.4px;
-color:#8b95a8;
-font-weight:800;
+/* SEARCH */
+
+.search-wrapper {
+    max-width: 570px;
+    margin: 0 auto 25px;
 }
 
-.filter-row{
-display:flex;
-gap:9px;
-margin:34px 0 22px;
-flex-wrap:wrap;
+.search-box {
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    background: white;
 }
 
-.filter-row span{
-font-size:10px;
-font-weight:700;
-padding:9px 13px;
-border-radius:6px;
-background:#f3f6fb;
-color:#78849a;
-cursor:pointer;
-}
-.filter-row .filter-active{
-background:var(--navy);
-color:#fff;
+.search-box:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(36,85,164,0.1);
 }
 
-.book-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:22px;
+/* FILTERS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
 }
 
-.book-card{
-border:1px solid #e7ebf2;
-border-radius:13px;
-overflow:hidden;
-background:#fff;
-transition:.25s;
-min-width:0;
-}
-.book-card:hover{
-transform:translateY(-4px);
-box-shadow:0 16px 35px #142b5310;
-border-color:#cbd9ee;
+.filter-btn {
+    padding: 9px 19px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: white;
+    color: #58677e;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.cover{
-height:180px;
-background:linear-gradient(135deg,#101f42,#2864b8);
-display:flex;
-align-items:center;
-justify-content:center;
-position:relative;
-overflow:hidden;
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
 }
 
-.cover:before,.cover:after{
-content:"";
-position:absolute;
-border:1px solid #ffffff24;
-border-radius:50%;
-width:210px;
-height:210px;
-}
-.cover:after{
-width:155px;
-height:155px;
+/* PUBLICATION GRID */
+
+.publication-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
-.cover-number{
-position:absolute;
-top:15px;
-left:16px;
-color:#ffffff9a;
-font-size:9px;
-letter-spacing:1.5px;
-font-weight:700;
-z-index:2;
+.publication-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.25s;
+    box-shadow: 0 4px 15px rgba(20,40,75,0.04);
 }
 
-.cover-inner{
-z-index:1;
-text-align:center;
-color:white;
-padding:20px;
+.publication-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
 }
 
-.cover-inner .cover-symbol{
-font-size:22px;
-color:#a8caff;
+.cover {
+    height: 235px;
+    background: linear-gradient(135deg, #183763, #3770b9);
+    position: relative;
+    overflow: hidden;
 }
 
-.cover-inner strong{
-display:block;
-font:800 21px Manrope;
-margin:9px 0 7px;
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
-.cover-inner small{
-font-size:8px;
-letter-spacing:1.4px;
-color:#c3d9fa;
+.cover-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 25px;
+    background:
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,0.18), transparent 35%),
+        linear-gradient(135deg, #14284b, #326bb1);
 }
 
-.cover-2{background:linear-gradient(135deg,#19366a,#75a9f0)}
-.cover-3{background:linear-gradient(135deg,#14284e,#3977c8)}
-.cover-4{background:linear-gradient(135deg,#1b3c72,#2864b8)}
-.cover-5{background:linear-gradient(135deg,#101f42,#426ca9)}
-.cover-6{background:linear-gradient(135deg,#234b83,#75a9f0)}
-
-.book-info{padding:18px}
-.book-meta{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
+.cover-placeholder .cover-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
 }
 
-.category-pill{
-font-size:8px;
-letter-spacing:.6px;
-text-transform:uppercase;
-color:var(--blue);
-font-weight:800;
-background:#edf4ff;
-border-radius:5px;
-padding:6px 8px;
+.cover-placeholder strong {
+    font-size: 21px;
+    line-height: 1.3;
 }
 
-.pdf-label{
-font-size:9px;
-color:#929caf;
-font-weight:700;
+.cover-placeholder small {
+    font-size: 11px;
+    margin-top: 10px;
+    letter-spacing: 1.5px;
+    color: #dbe8fa;
 }
 
-.book-info h3{
-font:700 15px Manrope;
-color:var(--navy);
-margin:13px 0 7px;
-overflow-wrap:anywhere;
+.card-content {
+    padding: 20px;
 }
 
-.book-info p{
-font-size:11px;
-color:#7b8599;
-line-height:1.65;
-margin:0;
-min-height:36px;
+.category-label {
+    display: inline-block;
+    background: var(--light-blue);
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
 }
 
-.book-actions{
-display:flex;
-gap:8px;
-margin-top:16px;
+.card-content h3 {
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.4;
 }
 
-.book-actions button,.book-actions a{
-flex:1;
-text-align:center;
-border-radius:7px;
-padding:10px 7px;
-font:700 10px "DM Sans";
-text-decoration:none;
-cursor:pointer;
+.card-content p {
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 43px;
+    margin-bottom: 17px;
 }
 
-.read-btn{
-border:1px solid #dce5f2;
-background:#fff;
-color:var(--navy);
+.card-actions {
+    display: flex;
+    gap: 9px;
 }
 
-.download-btn{
-border:1px solid var(--blue);
-background:var(--blue);
-color:#fff;
+.card-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
 }
 
-.empty-state{
-text-align:center;
-padding:55px 15px;
-color:#77839a;
-}
-.empty-state>div{font-size:32px;color:var(--sky)}
-.empty-state h3{color:var(--navy);margin-bottom:5px}
-.empty-state p{font-size:12px}
-
-.library-foot{
-border-top:1px solid #edf0f5;
-margin-top:30px;
-padding-top:17px;
-display:flex;
-justify-content:space-between;
-color:#939caf;
-font-size:10px;
-}
-.library-foot b{color:var(--blue)}
-
-/* ABOUT */
-
-.about-band{
-background:var(--navy);
-padding:44px max(calc((100% - 1140px)/2),5.5%);
-display:flex;
-align-items:center;
-gap:27px;
-color:#fff;
+.view-btn {
+    background: var(--navy);
+    color: white;
 }
 
-.about-icon{
-flex:0 0 74px;
-width:74px;
-height:74px;
-border:1px solid #ffffff35;
-border-radius:20px;
-display:grid;
-place-items:center;
-overflow:hidden;
+.view-btn:hover {
+    background: var(--blue);
 }
 
-.about-icon img{
-width:80%;
-height:80%;
-object-fit:contain;
+.download-btn {
+    background: var(--light-blue);
+    color: var(--navy);
 }
 
-.eyebrow.light{color:#9fc4ff}
-
-.about-band h2{
-font-size:25px;
-color:#fff;
-margin:9px 0;
+.download-btn:hover {
+    background: #d9e6f8;
 }
 
-.about-band p{
-font-size:11px;
-line-height:1.8;
-color:#b6c3d9;
-max-width:630px;
-margin:0;
+/* EMPTY STATE */
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 45px 15px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    grid-column: 1 / -1;
 }
 
-.about-link{
-margin-left:auto;
-white-space:nowrap;
-color:#fff;
-text-decoration:none;
-font-size:11px;
-font-weight:700;
-border-bottom:1px solid #75a9f0;
-padding:0 0 8px;
+.no-results h3 {
+    color: var(--navy);
+    margin-bottom: 5px;
 }
-.about-link span{color:#9fc4ff;margin-left:12px}
 
 /* FOOTER */
 
-.site-footer{
-background:#0b1732;
-color:#fff;
-padding:48px max(calc((100% - 1180px)/2),5.5%) 0;
+footer {
+    background: var(--navy-dark);
+    color: white;
+    padding: 45px 0 20px;
 }
 
-.footer-main{
-display:grid;
-grid-template-columns:2fr 1fr 1fr;
-gap:50px;
-padding-bottom:38px;
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding-bottom: 28px;
 }
 
-.footer-brand p{
-font-size:11px;
-color:#94a2bc;
-line-height:1.9;
-margin-top:18px;
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
 }
 
-.footer-links{
-display:flex;
-flex-direction:column;
-gap:13px;
+.footer-brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
 }
 
-.footer-links strong{
-font-size:9px;
-letter-spacing:1.5px;
-color:#8ea4c7;
-margin-bottom:4px;
+.footer-brand h3 {
+    font-size: 17px;
 }
 
-.footer-links a{
-font-size:11px;
-color:#c3cde0;
-text-decoration:none;
-}
-.footer-links a:hover{color:#fff}
-
-.footer-bottom{
-border-top:1px solid #ffffff19;
-padding:18px 0;
-display:flex;
-justify-content:space-between;
-gap:15px;
-color:#8291ad;
-font-size:9px;
+.footer-brand p {
+    color: #aebdd3;
+    font-size: 12px;
 }
 
-.footer-bottom span:last-child{
-letter-spacing:1px;
-color:#bdcce4;
-font-weight:700;
+.footer-message {
+    color: #dce8fa;
+    font-size: 14px;
+    text-align: right;
 }
 
-.footer-bottom i{
-font-style:normal;
-color:#75a9f0;
-padding:0 5px;
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 18px;
+    text-align: center;
+    color: #aebdd3;
+    font-size: 12px;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:800px){
-
-.site-header{padding:0 22px}
-.site-header nav{gap:17px}
-.hero{padding-top:60px;gap:20px}
-.hero-art{height:320px}
-
-.section-heading{
-align-items:flex-start;
-flex-direction:column;
+@media (max-width: 900px) {
+    .publication-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-.library-tools{
-width:100%;
-align-items:flex-start;
-flex-direction:row;
-justify-content:space-between;
-}
+@media (max-width: 650px) {
+    .navbar {
+        min-height: 70px;
+    }
 
-.book-grid{grid-template-columns:repeat(2,1fr)}
-.about-band{padding:38px 25px}
-.about-link{display:none}
-}
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
 
-@media(max-width:600px){
+    .brand-name {
+        font-size: 16px;
+    }
 
-.announcement{
-font-size:8px;
-letter-spacing:1px;
-}
+    .menu-toggle {
+        display: block;
+    }
 
-.site-header{height:70px}
-.brand-mark-img{width:42px;height:42px}
-.brand-copy strong{font-size:12px}
-.brand-copy small{font-size:7px}
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 18px 5%;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+    }
 
-.menu-toggle{display:block}
+    .nav-links.show {
+        display: flex;
+    }
 
-.site-header nav{
-display:none;
-position:absolute;
-top:69px;
-left:0;
-right:0;
-background:#fff;
-padding:18px 22px 22px;
-box-shadow:0 15px 25px #10244816;
-flex-direction:column;
-align-items:stretch;
-gap:18px;
-}
+    .hero {
+        padding: 58px 0 65px;
+    }
 
-.site-header nav.open{display:flex}
-.site-header nav a{font-size:13px}
+    .hero h1 {
+        font-size: 36px;
+    }
 
-.hero{
-grid-template-columns:1fr;
-padding:51px 22px 45px;
-gap:32px;
-}
+    .hero p {
+        font-size: 14px;
+    }
 
-.hero h1{
-font-size:46px;
-letter-spacing:-2.4px;
-}
+    .about {
+        padding: 35px 0;
+    }
 
-.hero-content>p{font-size:13px}
-.hero-art{height:300px}
+    .about-box {
+        padding: 22px;
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
 
-.stats-strip{
-gap:17px;
-justify-content:space-around;
-padding:18px 12px;
-}
+    .about-logo {
+        width: 80px;
+        height: 80px;
+    }
 
-.stats-strip div{
-gap:6px;
-flex-direction:column;
-text-align:center;
-}
+    .section-heading h2 {
+        font-size: 28px;
+    }
 
-.stats-strip strong{font-size:17px}
-.stats-strip span{font-size:9px}
+    .publication-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
 
-.section-wrap{padding:62px 18px}
-.section-heading h2{font-size:32px}
+    .cover {
+        height: 245px;
+    }
 
-.library-tools{flex-direction:column}
-.search-box{width:100%}
+    .filters {
+        gap: 7px;
+    }
 
-.filter-row{margin-top:24px}
-.book-grid{grid-template-columns:1fr;gap:14px}
-.cover{height:170px}
+    .filter-btn {
+        padding: 8px 13px;
+        font-size: 12px;
+    }
 
-.library-foot{
-flex-direction:column;
-gap:8px;
-}
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-.about-band{
-padding:32px 22px;
-gap:17px;
-align-items:flex-start;
-}
-
-.about-icon{
-width:54px;
-height:54px;
-flex-basis:54px;
-border-radius:14px;
-}
-
-.about-band h2{font-size:20px}
-.about-band p{font-size:10px}
-
-.footer-main{
-grid-template-columns:1fr 1fr;
-gap:30px 18px;
-}
-
-.footer-brand{grid-column:1/-1}
-.site-footer{padding:38px 22px 0}
-
-.footer-bottom{
-flex-direction:column;
-line-height:1.6;
-}
+    .footer-message {
+        text-align: left;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="announcement">
-MULNIVASI VIDYARTHI SANGH
-<span>•</span>
-EDUCATION. ORGANISATION. AGITATION.
-</div>
+<!-- HEADER -->
 
-<header class="site-header">
+<header>
+    <div class="container navbar">
 
-<a class="brand" href="#" aria-label="MVS home">
-<img src="mvs_logo.png" alt="MVS Logo" class="brand-mark-img">
+        <a href="#" class="brand">
+            <img src="mvs_logo.png" alt="MVS Logo">
+            <div class="brand-name">
+                MVS DIGITAL LIBRARY
+                <small>MULNIVASI VIDYARTHI SANGH</small>
+            </div>
+        </a>
 
-<div class="brand-copy">
-<strong>मूलनिवासी विद्यार्थी संघ</strong>
-<small>MULNIVASI VIDYARTHI SANGH</small>
-</div>
-</a>
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation">☰</button>
 
-<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#">Home</a>
+            <a href="#about">About MVS</a>
+            <a href="#library">Digital Library</a>
+            <a href="#footer">Contact</a>
+        </nav>
 
-<nav id="mainNav">
-<a class="active" href="#home">Home</a>
-<a href="#library">Digital Library</a>
-<a href="#about">About MVS</a>
-</nav>
-
+    </div>
 </header>
 
-<main>
+<!-- HERO -->
 
-<section class="hero" id="home">
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
 
-<div class="hero-content">
+            <span class="hero-tag">KNOWLEDGE • EDUCATION • EMPOWERMENT</span>
 
-<div class="eyebrow">
-<span></span>
-MVS KNOWLEDGE & PUBLICATIONS
-</div>
+            <h1>MVS Digital Library</h1>
 
-<h1>
-Knowledge is the
-<br>
-<em>foundation</em> of change.
-</h1>
+            <p>
+                Explore books, publications, memorandums and educational
+                resources from Mulnivasi Vidyarthi Sangh.
+                A digital space for knowledge, awareness and learning.
+            </p>
 
-<p>
-Explore books, publications and learning resources published by Mulnivasi Vidyarthi Sangh. Read, learn and share knowledge.
-</p>
+            <a href="#library" class="hero-button">
+                Explore Library →
+            </a>
 
-<div class="hero-actions">
-<a class="btn btn-primary" href="#library">
-Explore Library <span>↗</span>
-</a>
-
-<a class="btn btn-quiet" href="#about">
-Discover MVS
-</a>
-</div>
-
-<div class="hero-note">
-<span class="note-icon">✦</span>
-A growing collection of knowledge for every member.
-</div>
-
-</div>
-
-<div class="hero-art" aria-label="Digital library illustration">
-
-<div class="art-glow"></div>
-<div class="orbit orbit-one"></div>
-<div class="orbit orbit-two"></div>
-
-<div class="book-stack">
-
-<div class="book book-back">
-<span>MVS</span>
-<small>KNOWLEDGE SERIES</small>
-</div>
-
-<div class="book book-mid">
-<span>READ</span>
-<small>LEARN • ORGANISE</small>
-</div>
-
-<div class="book book-front">
-<div class="book-symbol">✦</div>
-<strong>ज्ञान</strong>
-<small>THE POWER OF KNOWLEDGE</small>
-<b>MVS PUBLICATIONS</b>
-</div>
-
-</div>
-
-<div class="floating-tag tag-top">
-✦ &nbsp; LEARN EVERY DAY
-</div>
-
-<div class="floating-tag tag-bottom">
-<span>PDF</span>
-Digital Publications
-</div>
-
-</div>
-
+        </div>
+    </div>
 </section>
 
-<section class="stats-strip">
+<!-- ABOUT -->
 
-<div>
-<strong>03</strong>
-<span>Publications available</span>
-</div>
+<section class="about" id="about">
+    <div class="container">
 
-<div>
-<strong>PDF</strong>
-<span>Easy access to publications</span>
-</div>
+        <div class="about-box">
 
-<div>
-<strong>24/7</strong>
-<span>Learn at your own pace</span>
-</div>
+            <img src="mvs_logo.png" alt="MVS Logo" class="about-logo">
 
+            <div>
+                <h2>About Mulnivasi Vidyarthi Sangh</h2>
+
+                <p>
+                    Mulnivasi Vidyarthi Sangh is committed to education,
+                    organisation and awareness. The MVS Digital Library
+                    provides access to publications, educational materials
+                    and important documents in one place.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
 </section>
 
-<section class="library-section section-wrap" id="library">
+<!-- DIGITAL LIBRARY -->
 
-<div class="section-heading">
+<section class="library" id="library">
+    <div class="container">
 
-<div>
-<div class="eyebrow">EXPLORE & LEARN</div>
+        <div class="section-heading">
+            <span>EXPLORE OUR COLLECTION</span>
+            <h2>Digital Library</h2>
+            <p>Browse and access our books and important documents.</p>
+        </div>
 
-<h2>
-MVS Digital Library<span>.</span>
-</h2>
+        <!-- SEARCH -->
 
-<p>
-Browse publications and access learning material in one place.
-</p>
-</div>
+        <div class="search-wrapper">
+            <input
+                type="search"
+                id="searchInput"
+                class="search-box"
+                placeholder="Search books and memorandums..."
+                aria-label="Search publications">
+        </div>
 
-<div class="library-tools">
+        <!-- CATEGORY FILTERS -->
 
-<label class="search-box">
-<span>⌕</span>
-<input id="searchInput" type="search" placeholder="Search publications...">
-</label>
+        <div class="filters">
 
-<span class="count-label" id="bookCount">03 PUBLICATIONS</span>
+            <button class="filter-btn active" data-category="All">
+                All Publications
+            </button>
 
-</div>
+            <button class="filter-btn" data-category="Books">
+                Books
+            </button>
 
-</div>
+            <button class="filter-btn" data-category="Memorandums">
+                Memorandums
+            </button>
 
-<div class="filter-row">
+        </div>
 
-<span class="filter-active" data-category="All Publications">All Publications</span>
+        <!-- PUBLICATION CARDS -->
 
-<span data-category="Books & Reports">Books & Reports</span>
+        <div class="publication-grid" id="publicationGrid">
 
-<span data-category="Study Resources">Study Resources</span>
+            <!-- Cards are generated through JavaScript -->
 
-<span data-category="Documents">Documents</span>
+            <div class="no-results" id="noResults">
+                <h3>No publications found</h3>
+                <p>Try another search or category.</p>
+            </div>
 
-</div>
+        </div>
 
-<div class="book-grid" id="bookGrid"></div>
-
-<div class="empty-state" id="emptyState" hidden>
-<div>⌕</div>
-<h3>No publications found</h3>
-<p>Try another title or keyword.</p>
-</div>
-
-<div class="library-foot">
-<span>Showing the MVS publication collection</span>
-<span>New publications will be added here <b>↗</b></span>
-</div>
-
+    </div>
 </section>
 
-<section class="about-band" id="about">
+<!-- FOOTER -->
 
-<div class="about-icon">
-<img src="mvs_logo.png" alt="MVS Logo">
-</div>
+<footer id="footer">
+    <div class="container">
 
-<div>
+        <div class="footer-content">
 
-<div class="eyebrow light">ABOUT THE PLATFORM</div>
+            <div class="footer-brand">
+                <img src="mvs_logo.png" alt="MVS Logo">
 
-<h2>Read. Understand. Move forward.</h2>
+                <div>
+                    <h3>Mulnivasi Vidyarthi Sangh</h3>
+                    <p>MVS Digital Library</p>
+                </div>
+            </div>
 
-<p>
-This digital library is a knowledge-sharing space for MVS members and readers. Access publications and educational resources from one organised platform.
-</p>
+            <div class="footer-message">
+                Jai Bheem! Jai Mulnivasi!
+                <br>
+                Education. Organisation. Agitation.
+            </div>
 
-</div>
+        </div>
 
-<a href="#library" class="about-link">
-Explore publications <span>↗</span>
-</a>
+        <div class="copyright">
+            © <span id="year"></span> Mulnivasi Vidyarthi Sangh.
+            All Rights Reserved.
+        </div>
 
-</section>
-
-</main>
-
-<footer class="site-footer">
-
-<div class="footer-main">
-
-<div class="footer-brand">
-
-<div class="brand">
-
-<img src="mvs_logo.png" alt="MVS Logo" class="brand-mark-img">
-
-<div class="brand-copy">
-<strong>मूलनिवासी विद्यार्थी संघ</strong>
-<small>MULNIVASI VIDYARTHI SANGH</small>
-</div>
-
-</div>
-
-<p>
-Education. Organisation. Agitation.
-<br>
-A platform for knowledge, awareness and empowerment.
-</p>
-
-</div>
-
-<div class="footer-links">
-
-<strong>QUICK LINKS</strong>
-
-<a href="#home">Home</a>
-<a href="#library">Digital Library</a>
-<a href="#about">About MVS</a>
-
-</div>
-
-<div class="footer-links">
-
-<strong>CONNECT WITH MVS</strong>
-
-<a href="https://www.instagram.com/mvsofficial.in/" target="_blank" rel="noreferrer">Instagram ↗</a>
-
-<a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook ↗</a>
-
-<a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube ↗</a>
-
-</div>
-
-</div>
-
-<div class="footer-bottom">
-
-<span>
-© <span id="year"></span> Mulnivasi Vidyarthi Sangh. All rights reserved.
-</span>
-
-<span>
-JAI BHEEM <i>•</i> JAI MULNIVASI <i>•</i> JAI SAMVIDHAN
-</span>
-
-</div>
-
+    </div>
 </footer>
 
 <script>
 
-/* MVS DIGITAL LIBRARY
-   PUBLIC FRONTEND
-   STATIC PDF PUBLICATIONS
-*/
+/* =====================================
+   PUBLICATIONS DATA
+
+   Add new PDFs inside this array.
+   Category must be Books or Memorandums.
+===================================== */
 
 const publications = [
 
-{
-id:1,
-title:"MVS English Introduction",
-description:"Official introduction of Mulnivasi Vidyarthi Sangh in English.",
-category:"Documents",
-pdfUrl:"english_introduction_mvs.pdf",
-fileSize:"PDF"
-},
+    {
+        title: "English Introduction of MVS",
+        category: "Books",
+        description: "Introduction and information about Mulnivasi Vidyarthi Sangh.",
+        pdf: "english_introduction_mvs.pdf",
+        image: "english_cover.jpg",
+        icon: "📘"
+    },
 
-{
-id:2,
-title:"MVS Hindi Introduction",
-description:"मूलनिवासी विद्यार्थी संघ का आधिकारिक परिचय।",
-category:"Documents",
-pdfUrl:"Hindi%20Introduction%20MVS.pdf",
-fileSize:"PDF"
-},
+    {
+        title: "Hindi Introduction of MVS",
+        category: "Books",
+        description: "मूलनिवासी विद्यार्थी संघ का परिचय एवं संगठन संबंधी जानकारी।",
+        pdf: "Hindi Introduction MVS.pdf",
+        image: "hindi_cover.jpg",
+        icon: "📗"
+    },
 
-{
-id:3,
-title:"Mulnivasi Times",
-description:"Mulnivasi Times publication by MVS.",
-category:"Books & Reports",
-pdfUrl:"Mulnivasi%20Publication_compressed.pdf",
-fileSize:"PDF"
-}
+    {
+        title: "Mulnivasi Times",
+        category: "Books",
+        description: "Mulnivasi Times publication and reading material.",
+        pdf: "Mulnivasi Publication_compressed.pdf",
+        image: "mulnivasi_times_cover.jpg",
+        icon: "📚"
+    },
+
+    /*
+    =====================================
+    MEMORANDUM EXAMPLE
+
+    Copy this object to add another
+    memorandum PDF.
+    =====================================
+
+    {
+        title: "Memorandum Title",
+        category: "Memorandums",
+        description: "Short description of the memorandum.",
+        pdf: "memorandums/memorandum_1.pdf",
+        image: "memorandums/memorandum_cover.jpg",
+        icon: "📄"
+    },
+
+    */
 
 ];
 
-const $ = (id) => document.getElementById(id);
 
-const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
+/* =====================================
+   RENDER PUBLICATIONS
+===================================== */
 
-let activeCategory = "All Publications";
+const grid = document.getElementById("publicationGrid");
+const noResults = document.getElementById("noResults");
 
-function renderPublications(){
+let activeCategory = "All";
 
-const query = $("searchInput").value.trim().toLowerCase();
+function renderPublications() {
 
-const filtered = publications.filter(book => {
+    const searchText = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
 
-const matchesQuery =
-`${book.title} ${book.description} ${book.category}`
-.toLowerCase()
-.includes(query);
+    grid.innerHTML = "";
 
-const matchesCategory =
-activeCategory === "All Publications" ||
-book.category.toLowerCase() === activeCategory.toLowerCase();
+    const filtered = publications.filter(item => {
 
-return matchesQuery && matchesCategory;
+        const matchesCategory =
+            activeCategory === "All" ||
+            item.category === activeCategory;
 
-});
+        const matchesSearch =
+            item.title.toLowerCase().includes(searchText) ||
+            item.description.toLowerCase().includes(searchText) ||
+            item.category.toLowerCase().includes(searchText);
 
-$("bookCount").textContent =
-`${String(filtered.length).padStart(2,"0")} PUBLICATIONS`;
+        return matchesCategory && matchesSearch;
 
-$("bookGrid").innerHTML = filtered.map((book,index)=>{
+    });
 
-const cover = `
-<div class="cover-inner">
+    if (filtered.length === 0) {
 
-<div class="cover-symbol">✦</div>
+        grid.appendChild(noResults);
+        noResults.style.display = "block";
+        return;
 
-<strong>
-${escapeHTML(book.title)}
-</strong>
+    }
 
-<small>MULNIVASI VIDYARTHI SANGH</small>
+    noResults.style.display = "none";
 
-</div>
-`;
+    filtered.forEach(item => {
 
-const safePdf = escapeHTML(book.pdfUrl);
+        const card = document.createElement("article");
+        card.className = "publication-card";
 
-return `
+        const cover = document.createElement("div");
+        cover.className = "cover";
 
-<article class="book-card">
+        const coverImage = document.createElement("img");
+        coverImage.src = item.image;
+        coverImage.alt = item.title + " cover";
+        coverImage.loading = "lazy";
 
-<div class="cover cover-${(index % 6)+1}">
+        coverImage.onerror = function() {
 
-<span class="cover-number">
-MVS PUBLICATION / ${String(index+1).padStart(2,"0")}
-</span>
+            cover.innerHTML = `
+                <div class="cover-placeholder">
+                    <span class="cover-icon">${item.icon || "📘"}</span>
+                    <strong>${escapeHTML(item.title)}</strong>
+                    <small>MVS DIGITAL LIBRARY</small>
+                </div>
+            `;
 
-${cover}
+        };
 
-</div>
+        cover.appendChild(coverImage);
 
-<div class="book-info">
+        const content = document.createElement("div");
+        content.className = "card-content";
 
-<div class="book-meta">
+        const category = document.createElement("span");
+        category.className = "category-label";
+        category.textContent = item.category;
 
-<span class="category-pill">
-${escapeHTML(book.category)}
-</span>
+        const title = document.createElement("h3");
+        title.textContent = item.title;
 
-<span class="pdf-label">
-${escapeHTML(book.fileSize)}
-</span>
+        const description = document.createElement("p");
+        description.textContent = item.description;
 
-</div>
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
 
-<h3>
-${escapeHTML(book.title)}
-</h3>
+        const viewLink = document.createElement("a");
+        viewLink.className = "card-btn view-btn";
+        viewLink.href = item.pdf;
+        viewLink.target = "_blank";
+        viewLink.rel = "noopener noreferrer";
+        viewLink.textContent = "View PDF";
 
-<p>
-${escapeHTML(book.description)}
-</p>
+        const downloadLink = document.createElement("a");
+        downloadLink.className = "card-btn download-btn";
+        downloadLink.href = item.pdf;
+        downloadLink.download = "";
+        downloadLink.textContent = "Download";
 
-<div class="book-actions">
+        actions.appendChild(viewLink);
+        actions.appendChild(downloadLink);
 
-<a
-class="read-btn"
-href="${safePdf}"
-target="_blank"
-rel="noopener noreferrer"
->
-Read PDF ↗
-</a>
+        content.appendChild(category);
+        content.appendChild(title);
+        content.appendChild(description);
+        content.appendChild(actions);
 
-<a
-class="download-btn"
-href="${safePdf}"
-download
->
-Download ↓
-</a>
+        card.appendChild(cover);
+        card.appendChild(content);
 
-</div>
+        grid.appendChild(card);
 
-</div>
-
-</article>
-
-`;
-
-}).join("");
-
-$("bookGrid").hidden = filtered.length === 0;
-
-$("emptyState").hidden = filtered.length !== 0;
+    });
 
 }
 
-$("searchInput").addEventListener("input",renderPublications);
 
-document.querySelectorAll(".filter-row span").forEach(chip=>{
+/* =====================================
+   SAFE TEXT
+===================================== */
 
-chip.addEventListener("click",()=>{
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
 
-document.querySelectorAll(".filter-row span")
-.forEach(item=>item.classList.remove("filter-active"));
 
-chip.classList.add("filter-active");
+/* =====================================
+   CATEGORY FILTER
+===================================== */
 
-activeCategory = chip.dataset.category;
+document.querySelectorAll(".filter-btn").forEach(button => {
 
-renderPublications();
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        activeCategory = this.dataset.category;
+
+        renderPublications();
+
+    });
 
 });
 
+
+/* =====================================
+   SEARCH
+===================================== */
+
+document.getElementById("searchInput")
+    .addEventListener("input", renderPublications);
+
+
+/* =====================================
+   MOBILE MENU
+===================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
 });
 
-$("menuToggle").addEventListener("click",()=>{
-
-$("mainNav").classList.toggle("open");
-
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+    });
 });
 
-document.querySelectorAll("#mainNav a").forEach(link=>{
 
-link.addEventListener("click",()=>{
+/* =====================================
+   FOOTER YEAR
+===================================== */
 
-$("mainNav").classList.remove("open");
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-});
 
-});
-
-$("year").textContent = new Date().getFullYear();
+/* INITIAL LOAD */
 
 renderPublications();
 
