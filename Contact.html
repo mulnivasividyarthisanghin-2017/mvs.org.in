@@ -5,12 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101F42">
-<meta name="description" content="Official Contact Hub of Mulnivasi Vidyarthi Sangh (MVS).">
 
-<title>MVS Contact Hub</title>
+<title>Contact Us | MVS Official</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -18,7 +18,7 @@
 <style>
 
 /* =========================
-   COLOR VARIABLES
+   OFFICIAL MVS COLORS
 ========================= */
 
 :root {
@@ -33,12 +33,8 @@
     --muted: #66738D;
     --border: #E4EAF4;
 
-    --shadow: 0 15px 45px rgba(16,31,66,0.08);
+    --shadow: 0 15px 45px rgba(16,31,66,.08);
 }
-
-/* =========================
-   RESET
-========================= */
 
 * {
     margin: 0;
@@ -69,7 +65,7 @@ a {
 }
 
 /* =========================
-   HERO SECTION
+   HERO
 ========================= */
 
 .hero {
@@ -87,24 +83,25 @@ a {
     );
 }
 
-.hero::before {
+.hero::before,
+.hero::after {
     content: "";
     position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero::before {
     width: 450px;
     height: 450px;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 50%;
     top: -250px;
     right: -80px;
 }
 
 .hero::after {
-    content: "";
-    position: absolute;
     width: 320px;
     height: 320px;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 50%;
     top: -180px;
     right: -20px;
 }
@@ -120,9 +117,9 @@ a {
     display: inline-block;
     padding: 9px 18px;
     margin-bottom: 25px;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,.2);
     border-radius: 50px;
-    background: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,.08);
     color: #DCEAFF;
     font-size: 12px;
     font-weight: 700;
@@ -132,7 +129,7 @@ a {
 
 .hero h1 {
     font-family: 'Manrope', sans-serif;
-    font-size: clamp(42px, 6vw, 76px);
+    font-size: clamp(42px,6vw,76px);
     font-weight: 800;
     letter-spacing: -2px;
     margin-bottom: 20px;
@@ -145,7 +142,7 @@ a {
 .hero p {
     max-width: 700px;
     margin: auto;
-    color: rgba(255,255,255,0.82);
+    color: rgba(255,255,255,.82);
     font-size: 17px;
     line-height: 1.9;
 }
@@ -159,7 +156,7 @@ a {
 }
 
 /* =========================
-   MAIN CONTENT
+   MAIN
 ========================= */
 
 main {
@@ -170,8 +167,9 @@ main {
 
 .main-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.15fr;
     gap: 25px;
+    align-items: start;
 }
 
 .card {
@@ -191,20 +189,21 @@ main {
 }
 
 .heading-icon {
+    flex-shrink: 0;
     width: 50px;
     height: 50px;
     display: grid;
     place-items: center;
     border-radius: 15px;
-    background: linear-gradient(135deg, var(--navy), var(--blue));
+    background: linear-gradient(135deg,var(--navy),var(--blue));
     color: var(--white);
     font-size: 20px;
 }
 
 .card-heading h2 {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Manrope',sans-serif;
     color: var(--navy);
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 800;
 }
 
@@ -265,50 +264,51 @@ main {
 }
 
 /* =========================
-   SOCIAL MEDIA
+   SOCIAL MEDIA HUB
 ========================= */
 
 .social-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
 }
 
 .social-btn {
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-height: 70px;
-    padding: 13px;
+    gap: 11px;
+    min-width: 0;
+    min-height: 68px;
+    padding: 12px;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 15px;
     background: var(--white);
     color: var(--navy);
-    transition: 0.3s ease;
+    transition: .3s ease;
 }
 
 .social-btn:hover {
     transform: translateY(-4px);
     border-color: var(--light-blue);
     background: #F7FAFF;
-    box-shadow: 0 10px 25px rgba(16,31,66,0.08);
+    box-shadow: 0 10px 25px rgba(16,31,66,.08);
 }
 
 .social-icon {
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
+    width: 39px;
+    height: 39px;
     display: grid;
     place-items: center;
     border-radius: 12px;
     background: var(--dark-blue);
     color: var(--white);
-    font-size: 18px;
+    font-size: 17px;
 }
 
 .social-btn strong {
     display: block;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -316,17 +316,7 @@ main {
     display: block;
     margin-top: 4px;
     color: var(--muted);
-    font-size: 11px;
-}
-
-.social-btn.disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.social-btn.disabled:hover {
-    transform: none;
-    box-shadow: none;
+    font-size: 10px;
 }
 
 /* =========================
@@ -343,7 +333,7 @@ main {
 }
 
 .section-title h2 {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Manrope',sans-serif;
     color: var(--navy);
     font-size: 34px;
     font-weight: 800;
@@ -357,7 +347,7 @@ main {
 
 .quick-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     gap: 17px;
 }
 
@@ -376,8 +366,8 @@ main {
     font-size: 14px;
     font-weight: 800;
     text-align: center;
-    box-shadow: 0 8px 25px rgba(16,31,66,0.04);
-    transition: 0.3s ease;
+    box-shadow: 0 8px 25px rgba(16,31,66,.04);
+    transition: .3s ease;
 }
 
 .quick-btn i {
@@ -387,9 +377,9 @@ main {
 
 .quick-btn:hover {
     transform: translateY(-6px);
-    background: linear-gradient(135deg, var(--navy), var(--blue));
+    background: linear-gradient(135deg,var(--navy),var(--blue));
     color: var(--white);
-    box-shadow: 0 15px 30px rgba(40,100,184,0.2);
+    box-shadow: 0 15px 30px rgba(40,100,184,.2);
 }
 
 .quick-btn:hover i {
@@ -397,12 +387,13 @@ main {
 }
 
 /* =========================
-   GOOGLE MAPS
+   DIRECTIONS
 ========================= */
 
 .map-panel {
     position: relative;
     overflow: hidden;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -421,8 +412,10 @@ main {
     );
 
     color: var(--white);
-    box-shadow: 0 15px 35px rgba(16,31,66,0.15);
-    transition: 0.3s ease;
+
+    box-shadow: 0 15px 35px rgba(16,31,66,.15);
+
+    transition: .3s ease;
 }
 
 .map-panel:hover {
@@ -438,7 +431,7 @@ main {
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
     font-size: 140px;
-    color: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,.08);
 }
 
 .map-copy {
@@ -455,15 +448,16 @@ main {
 }
 
 .map-copy h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 23px;
+    font-family: 'Manrope',sans-serif;
+    font-size: 22px;
     margin-bottom: 8px;
 }
 
 .map-copy p {
-    color: rgba(255,255,255,0.75);
+    color: rgba(255,255,255,.8);
     font-size: 13px;
-    line-height: 1.7;
+    line-height: 1.8;
+    max-width: 540px;
 }
 
 .map-action {
@@ -496,26 +490,26 @@ footer strong {
 }
 
 /* =========================
-   TABLET RESPONSIVE
+   TABLET
 ========================= */
 
-@media(max-width: 900px) {
+@media(max-width:900px) {
 
     .main-grid {
         grid-template-columns: 1fr;
     }
 
     .quick-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
     }
 
 }
 
 /* =========================
-   MOBILE RESPONSIVE
+   MOBILE
 ========================= */
 
-@media(max-width: 600px) {
+@media(max-width:600px) {
 
     .container {
         width: 92%;
@@ -540,7 +534,7 @@ footer strong {
     }
 
     .card {
-        padding: 24px 19px;
+        padding: 24px 18px;
         border-radius: 20px;
     }
 
@@ -553,19 +547,19 @@ footer strong {
     }
 
     .social-grid {
-        gap: 10px;
+        gap: 9px;
     }
 
     .social-btn {
-        padding: 10px 8px;
+        padding: 9px 7px;
         gap: 8px;
         min-height: 64px;
     }
 
     .social-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 15px;
+        width: 33px;
+        height: 33px;
+        font-size: 14px;
     }
 
     .social-btn strong {
@@ -573,7 +567,7 @@ footer strong {
     }
 
     .social-btn small {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .quick-section {
@@ -616,7 +610,7 @@ footer strong {
 
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
     *,
     *::before,
     *::after {
@@ -630,7 +624,9 @@ footer strong {
 
 <body>
 
-<!-- HERO SECTION -->
+<!-- =========================
+     HERO
+========================= -->
 
 <header class="hero">
 
@@ -660,7 +656,9 @@ footer strong {
 
 <main class="container">
 
-<!-- CONTACT AND SOCIAL SECTION -->
+<!-- =========================
+     CONTACT + SOCIAL
+========================= -->
 
 <section class="main-grid">
 
@@ -684,6 +682,8 @@ footer strong {
 
         <div class="contact-list">
 
+            <!-- ADDRESS -->
+
             <div class="contact-item">
 
                 <div class="contact-icon">
@@ -695,15 +695,18 @@ footer strong {
                     <h3>Office Address</h3>
 
                     <p>
-                        H. No. 527(A), Nehru Kutia,
-                        Kabir Basti, Near Ambedkar Park,
-                        New Delhi – 110007
+                        H.No. 527(A), Nehru Kutia,
+                        Kabir Basti (Near Ambedkar Park /
+                        Dr. Bhim Rao Ambedkar Marg,
+                        Malka Ganj), Delhi – 110007
                     </p>
 
                 </div>
 
             </div>
 
+
+            <!-- PHONE -->
 
             <div class="contact-item">
 
@@ -724,6 +727,8 @@ footer strong {
             </div>
 
 
+            <!-- EMAIL -->
+
             <div class="contact-item">
 
                 <div class="contact-icon">
@@ -736,6 +741,29 @@ footer strong {
 
                     <a href="mailto:mulnivasividyarthisangh.in@gmail.com">
                         mulnivasividyarthisangh.in@gmail.com
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEBSITE -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+
+                <div class="contact-copy">
+
+                    <h3>Official Website</h3>
+
+                    <a href="https://mulnivasividyarthisanghin-2017.github.io/mvs.org.in"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        mulnivasividyarthisanghin-2017.github.io/mvs.org.in
                     </a>
 
                 </div>
@@ -758,8 +786,8 @@ footer strong {
             </div>
 
             <div>
-                <h2>Social Media Hub</h2>
-                <p>Follow our official platforms</p>
+                <h2>Official Social Media</h2>
+                <p>Connect with MVS on all platforms</p>
             </div>
 
         </div>
@@ -767,7 +795,28 @@ footer strong {
 
         <div class="social-grid">
 
-            <a href="https://www.instagram.com/mntnewsnetwork.in/"
+            <!-- WEBSITE -->
+
+            <a href="https://mulnivasividyarthisanghin-2017.github.io/mvs.org.in"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-btn">
+
+                <span class="social-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </span>
+
+                <span>
+                    <strong>Official Website</strong>
+                    <small>Visit our website</small>
+                </span>
+
+            </a>
+
+
+            <!-- INSTAGRAM -->
+
+            <a href="https://www.instagram.com/mvsofficial.in"
                target="_blank"
                rel="noopener noreferrer"
                class="social-btn">
@@ -778,13 +827,15 @@ footer strong {
 
                 <span>
                     <strong>Instagram</strong>
-                    <small>Follow updates</small>
+                    <small>@mvsofficial.in</small>
                 </span>
 
             </a>
 
 
-            <a href="https://www.facebook.com/mulnivasividyarthisangh.mvs"
+            <!-- FACEBOOK -->
+
+            <a href="https://www.facebook.com/mvs.org"
                target="_blank"
                rel="noopener noreferrer"
                class="social-btn">
@@ -795,30 +846,15 @@ footer strong {
 
                 <span>
                     <strong>Facebook</strong>
-                    <small>Join our community</small>
+                    <small>MVS Official</small>
                 </span>
 
             </a>
 
 
-            <a href="https://www.youtube.com/@MNTNewsNetwork"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="social-btn">
+            <!-- TWITTER / X -->
 
-                <span class="social-icon">
-                    <i class="fa-brands fa-youtube"></i>
-                </span>
-
-                <span>
-                    <strong>YouTube</strong>
-                    <small>Watch our videos</small>
-                </span>
-
-            </a>
-
-
-            <a href="https://x.com/Mulvidyarthi"
+            <a href="https://x.com/MVSofficial_org"
                target="_blank"
                rel="noopener noreferrer"
                class="social-btn">
@@ -829,16 +865,56 @@ footer strong {
 
                 <span>
                     <strong>Twitter / X</strong>
-                    <small>Latest updates</small>
+                    <small>@MVSofficial_org</small>
                 </span>
 
             </a>
 
 
-            <!-- Add official LinkedIn URL when available -->
+            <!-- THREADS -->
 
-            <div class="social-btn disabled"
-                 aria-disabled="true">
+            <a href="https://www.threads.com/@mvsofficial.in"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-btn">
+
+                <span class="social-icon">
+                    <i class="fa-brands fa-threads"></i>
+                </span>
+
+                <span>
+                    <strong>Threads</strong>
+                    <small>@mvsofficial.in</small>
+                </span>
+
+            </a>
+
+
+            <!-- WHATSAPP CHANNEL -->
+
+            <a href="https://whatsapp.com/channel/0029VbDgbtcId7nEeyJ2Rv1U"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-btn">
+
+                <span class="social-icon">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </span>
+
+                <span>
+                    <strong>WhatsApp Channel</strong>
+                    <small>Follow our channel</small>
+                </span>
+
+            </a>
+
+
+            <!-- LINKEDIN -->
+
+            <a href="https://www.linkedin.com/in/mvsofficial2017"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-btn">
 
                 <span class="social-icon">
                     <i class="fa-brands fa-linkedin-in"></i>
@@ -846,27 +922,10 @@ footer strong {
 
                 <span>
                     <strong>LinkedIn</strong>
-                    <small>Link coming soon</small>
+                    <small>MVS Official</small>
                 </span>
 
-            </div>
-
-
-            <!-- Add official Telegram URL when available -->
-
-            <div class="social-btn disabled"
-                 aria-disabled="true">
-
-                <span class="social-icon">
-                    <i class="fa-brands fa-telegram"></i>
-                </span>
-
-                <span>
-                    <strong>Telegram</strong>
-                    <small>Link coming soon</small>
-                </span>
-
-            </div>
+            </a>
 
         </div>
 
@@ -875,7 +934,9 @@ footer strong {
 </section>
 
 
-<!-- QUICK ACTIONS -->
+<!-- =========================
+     QUICK ACTIONS
+========================= -->
 
 <section class="quick-section">
 
@@ -884,13 +945,16 @@ footer strong {
         <h2>Quick Actions</h2>
 
         <p>
-            Reach us directly with one tap
+            Connect with MVS directly with one tap
         </p>
 
     </div>
 
 
     <div class="quick-grid">
+
+
+        <!-- CALL -->
 
         <a href="tel:+916204133057"
            class="quick-btn">
@@ -902,6 +966,8 @@ footer strong {
         </a>
 
 
+        <!-- EMAIL -->
+
         <a href="mailto:mulnivasividyarthisangh.in@gmail.com"
            class="quick-btn">
 
@@ -912,19 +978,23 @@ footer strong {
         </a>
 
 
-        <a href="https://wa.me/916204133057"
+        <!-- WHATSAPP CHANNEL -->
+
+        <a href="https://whatsapp.com/channel/0029VbDgbtcId7nEeyJ2Rv1U"
            target="_blank"
            rel="noopener noreferrer"
            class="quick-btn">
 
             <i class="fa-brands fa-whatsapp"></i>
 
-            <span>WhatsApp</span>
+            <span>Join WhatsApp Channel</span>
 
         </a>
 
 
-        <a href="https://www.google.com/maps/place/BAMCEF+Central+Office,+Delhi/@28.6740747,77.2085881,17z/"
+        <!-- GET DIRECTIONS -->
+
+        <a href="https://www.google.com/maps/search/?api=1&query=H.No.+527%28A%29%2C+Nehru+Kutia%2C+Kabir+Basti%2C+Near+Ambedkar+Park%2C+Dr.+Bhim+Rao+Ambedkar+Marg%2C+Malka+Ganj%2C+Delhi+110007"
            target="_blank"
            rel="noopener noreferrer"
            class="quick-btn">
@@ -938,9 +1008,11 @@ footer strong {
     </div>
 
 
-    <!-- GOOGLE MAPS -->
+    <!-- =========================
+         OFFICE LOCATION
+    ========================= -->
 
-    <a href="https://www.google.com/maps/place/BAMCEF+Central+Office,+Delhi/@28.6740747,77.2085881,17z/"
+    <a href="https://www.google.com/maps/search/?api=1&query=H.No.+527%28A%29%2C+Nehru+Kutia%2C+Kabir+Basti%2C+Near+Ambedkar+Park%2C+Dr.+Bhim+Rao+Ambedkar+Marg%2C+Malka+Ganj%2C+Delhi+110007"
        target="_blank"
        rel="noopener noreferrer"
        class="map-panel">
@@ -948,14 +1020,15 @@ footer strong {
         <div class="map-copy">
 
             <div class="map-label">
-                FIND US ON THE MAP
+                OFFICIAL MVS OFFICE LOCATION
             </div>
 
-            <h3>BAMCEF Central Office, Delhi</h3>
+            <h3>Visit Our Office</h3>
 
             <p>
-                Open the location in Google Maps
-                for directions.
+                H.No. 527(A), Nehru Kutia, Kabir Basti,
+                Near Ambedkar Park / Dr. Bhim Rao Ambedkar Marg,
+                Malka Ganj, Delhi – 110007
             </p>
 
         </div>
@@ -972,13 +1045,15 @@ footer strong {
 </main>
 
 
-<!-- FOOTER -->
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
 
     © 2026
     <strong>Mulnivasi Vidyarthi Sangh (MVS)</strong>.
-    All rights reserved.
+    All Rights Reserved.
 
 </footer>
 
